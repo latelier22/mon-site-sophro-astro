@@ -1,4 +1,8 @@
 ---
+import Photo from "../components/Photo.astro";
+import respirationEtCentration from "../../public/images/sophro/respiration-et-centration.webp";
+import respirationConsciente from "../../public/images/sophro/moi-respiration-consciente.webp";
+import portraitPlage from "../../public/images/sophro/moi-pont-2-plage.webp";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -17,7 +21,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
   <main>
     <section class="mx-auto max-w-7xl px-0 sm:px-6 py-8 md:py-16">
       <section class="grid lg:grid-cols-[0.75fr_1.25fr] gap-6 md:gap-8 items-stretch">
-        <img src="/images/sophro/moi-pont-2-plage.webp" alt="" class="aspect-square w-full rounded-[2rem] object-cover" />
+        <Photo loading="eager" src={portraitPlage} alt="" class="aspect-square w-full rounded-[2rem] object-cover" />
 
         <div class="soft-card rounded-[1.5rem] md:rounded-[2.5rem] p-5 md:p-10 slide-left flex flex-col justify-center">
           <p class="text-sm uppercase tracking-[0.25em] text-[var(--brown-soft)]">
@@ -130,7 +134,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
           </section>
 
           <VerticalImageCard
-            src="/images/sophro/moi-respiration-consciente.webp"
+            src={respirationConsciente}
             alt="Respiration consciente pendant une séance de sophrologie"
             ratio="4 / 5"
             objectPosition="center 35%"
@@ -254,7 +258,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
         <section class="mt-8 soft-card rounded-[1.5rem] md:rounded-[2rem] overflow-hidden fade-in">
           <div class="grid lg:grid-cols-[0.9fr_1.1fr] items-stretch">
             <VerticalImageCard
-              src="/images/sophro/respiration-et-centration.webp"
+              src={respirationEtCentration}
               alt="Respiration et centration pour apaiser l’anxiété"
               ratio="4 / 5"
               objectPosition="center 35%"

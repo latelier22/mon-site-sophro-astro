@@ -1,4 +1,5 @@
 ---
+import Photo from "./Photo.astro";
 const {
   src,
   alt = "",
@@ -11,10 +12,11 @@ const {
 
 <section class={`wide-image-banner ${animation} ${className}`}>
   <div class="wide-image-banner__image" style={`aspect-ratio:${ratio};`}>
-    <img
+    <Photo
       src={src}
       alt={alt}
-      loading="lazy"
+      wide
+      loading="eager"
       style={`object-position:${objectPosition};`}
     />
   </div>

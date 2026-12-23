@@ -1,4 +1,9 @@
 ---
+import Photo from "../components/Photo.astro";
+import accompagnement from "../../public/images/sophro/moi-et-elle.jpg";
+import promenade from "../../public/images/sophro/moi-marchant-sous-les-cerisiers.webp";
+import respiration from "../../public/images/sophro/moi-respi-filtre.webp";
+import illustration from "../../public/images/sophro-hero.webp";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -55,8 +60,9 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
               </div>
             </div>
 
-            <img
-              src="/images/sophro-hero.webp"
+            <Photo
+              loading="eager"
+              src={illustration}
               alt=""
               class="aspect-square w-full rounded-[2rem] object-cover"
             />
@@ -70,7 +76,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
     <section class="mx-auto max-w-7xl px-0 sm:px-6 py-6 md:py-14">
       <div class="grid lg:grid-cols-[0.85fr_1.15fr] gap-8 items-stretch">
         <VerticalImageCard
-          src="/images/sophro/moi-respi-filtre.webp"
+          src={respiration}
           alt="Respiration et apaisement du stress avec la sophrologie"
           ratio="4 / 5"
           objectPosition="center 40%"
@@ -186,7 +192,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
             </div>
 
             <VerticalImageCard
-              src="/images/sophro/moi-marchant-sous-les-cerisiers.webp"
+              src={promenade}
               alt="Retrouver confiance et apaiser l’anxiété avec la sophrologie"
               ratio="4 / 5"
               objectPosition="center"
@@ -200,7 +206,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
 
           <div class="grid lg:grid-cols-[0.85fr_1.15fr] gap-8 items-stretch">
             <VerticalImageCard
-              src="/images/sophro/moi-et-elle.jpg"
+              src={accompagnement}
               alt="Séance de sophrologie pour retrouver une vie plus sereine"
               ratio="4 / 5"
               objectPosition="center 45%"

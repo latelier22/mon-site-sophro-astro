@@ -1,4 +1,8 @@
 ---
+import Photo from "../components/Photo.astro";
+import parentEnfant from "../../public/images/parent-enfant.webp";
+import mains from "../../public/images/sophro/mains.webp";
+import logo from "../../public/images/logo-header.webp";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -56,14 +60,14 @@ import CalendlyButton from "../components/CalendlyButton.astro";
           </div>
         </div>
 
-        <img src="/images/logo-header.webp" alt="" class="aspect-square w-full rounded-[2rem] object-contain" />
+        <Photo loading="eager" src={logo} alt="" class="aspect-square w-full rounded-[2rem] object-contain" />
       </section>
 
       <section class="mt-8 section-bg-new rounded-none sm:rounded-[2.5rem] p-4 sm:p-6 md:p-10">
         <!-- COMPRENDRE AVEC IMAGE À GAUCHE -->
 <section class="grid lg:grid-cols-[0.85fr_1.15fr] gap-6 md:gap-8 items-stretch">
   <VerticalImageCard
-    src="/images/sophro/mains.webp"
+    src={mains}
     alt="Mains ouvertes, apaisement et sophrologie"
     ratio="4 / 5"
     objectPosition="center"
@@ -279,7 +283,7 @@ import CalendlyButton from "../components/CalendlyButton.astro";
         <section id="parent-enfant" aria-labelledby="parent-enfant-titre" class="mt-8 soft-card rounded-[2.5rem] overflow-hidden fade-in">
           <div class="grid lg:grid-cols-2 items-stretch">
             <VerticalImageCard
-              src="/images/parent-enfant.webp"
+              src={parentEnfant}
               alt="Séance parent enfant en sophrologie pour apaiser les émotions"
               ratio="4 / 5"
               objectPosition="center 40%"

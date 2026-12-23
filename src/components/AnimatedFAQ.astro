@@ -1,4 +1,6 @@
 ---
+import Photo from "./Photo.astro";
+import portraitCarnet from "../../public/images/sophro/alexandra-assise-carnet.webp";
 const questions = [
   {
     icon: "/icons/ecoute.webp",
@@ -105,8 +107,8 @@ const lastQuestions = questions.slice(4);
 <section class="mt-12 grid lg:grid-cols-[0.85fr_1.15fr] gap-6 md:gap-8 items-stretch">
   <!-- PHOTO UNIQUE -->
   <div class="photo-scroll fade-in">
-    <img
-      src="/images/sophro/alexandra-assise-carnet.webp"
+    <Photo
+      src={portraitCarnet}
       alt="Alexandra Coirier assise avec son carnet"
       class="photo-scroll-img"
       loading="lazy"

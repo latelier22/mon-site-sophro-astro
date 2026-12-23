@@ -1,4 +1,10 @@
 ---
+import Photo from "../components/Photo.astro";
+import { Image } from "astro:assets";
+import poserLAncre from "../../public/images/sophro/poser-l-ancre.webp";
+import triskelSable from "../../public/images/sophro/triskel-sable.webp";
+import portraitCabinet from "../../public/images/sophro/moi-au-cabinet-de-sophrologie.webp";
+import portrait from "../../public/images/sophro/moi-pont-plage.webp";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -29,8 +35,9 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
               <div
                 class="flex flex-col sm:flex-row gap-6 items-center sm:items-start"
               >
-                <img
-                  src="/images/sophro/moi-pont-plage.webp"
+                <Image
+                  src={portrait}
+                  width={144} widths={[128, 144, 256, 288, 432]} sizes="(max-width: 639px) 128px, 144px" loading="eager"
                   alt="Alexandra Coirier, sophrologue à Loudéac"
                   class="h-32 w-32 sm:h-36 sm:w-36 rounded-full object-cover soft-card p-2"
                 />
@@ -57,7 +64,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
               </div>
             </div>
 
-            <img src="/images/sophro/moi-au-cabinet-de-sophrologie.webp" alt="" class="aspect-square w-full rounded-[2rem] object-cover" />
+            <Photo loading="eager" src={portraitCabinet} alt="" class="aspect-square w-full rounded-[2rem] object-cover" />
           </div>
           <div
             class="soft-card rounded-[1.5rem] md:rounded-[2.5rem] p-5 md:p-10 slide-right"
@@ -295,8 +302,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
             </form>
           </div>
           <SquareFadeLogo
-            src="/images/sophro/triskel-sable.webp"
-            logo="/images/sophro/poser-l-ancre.webp"
+            src={triskelSable}
+            logo={poserLAncre}
             alt=""
             ratio="1 / 1"
             objectPosition="center"

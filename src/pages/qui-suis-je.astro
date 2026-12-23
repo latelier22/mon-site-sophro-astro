@@ -1,4 +1,6 @@
 ---
+import Photo from "../components/Photo.astro";
+import portraitCarnet from "../../public/images/sophro/alexandra-assise-carnet-qui-suis-je.webp";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -33,8 +35,9 @@ import CalendlyButton from "../components/CalendlyButton.astro";
       lg:h-[680px]
     "
   >
-    <img
-      src="/images/sophro/alexandra-assise-carnet-qui-suis-je.webp"
+    <Photo
+      loading="eager"
+      src={portraitCarnet}
       alt="Alexandra Coirier assise avec un carnet"
       class="
         h-full

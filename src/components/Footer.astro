@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import portrait from "../../public/images/sophro/moi-pont-plage.webp";
 import CalendlyButton from "./CalendlyButton.astro";
 ---
 
@@ -27,8 +29,10 @@ import CalendlyButton from "./CalendlyButton.astro";
         <div class="mt-16 soft-card rounded-t-[2.5rem] rounded-b-none p-8 md:p-10 max-md:mt-10 max-md:rounded-none max-md:p-4">
           <div class="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_0.9fr] lg:gap-10">
             <div class="flex flex-col sm:flex-row gap-6 sm:col-span-2 lg:col-span-1 max-md:flex-row max-md:items-start max-md:gap-4">
-              <img
-                src="/images/sophro/moi-pont-plage.webp"
+              <Image
+                src={portrait}
+                fetchpriority="low"
+                width={160} widths={[80, 160, 240, 320, 480]} sizes="(max-width: 767px) 80px, 160px"
                 alt="Alexandra Coirier, sophrologue à Loudéac"
                 class="h-60 w-40 rounded-full object-cover shadow-lg max-md:h-28 max-md:w-20 max-md:flex-none"
               />

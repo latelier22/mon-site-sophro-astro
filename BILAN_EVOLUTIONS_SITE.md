@@ -19,7 +19,7 @@ La branche `refonte` contient un site statique Astro/Tailwind, un formulaire PHP
 | P2.09 Statistiques | À VALIDER | Proposition ci-dessous. Liens identifiés dans le HTML, sans collecte ni traceur ajouté. |
 | P3.10 Avis Google | BLOQUÉ | Attente des textes originaux, des autorisations et des noms publics approuvés. Le lien fourni ouvre une recherche Google. Confirmer l’accès direct aux avis. |
 | P4.11 Logo provisoire | BLOQUÉ | Attente du fichier approuvé et de l’identification de la petite image à remplacer. |
-| P4.12 Performance | PARTIEL | Navigation contrôlée à 375, 768 et 1 440 px. Environ 1,45 Mo d’images chargées à l’accueil lors du test local. Tailles d’images, mesures sur téléphone réel et palette de la page Charte graphique à revoir. |
+| P4.12 Performance | PARTIEL | Navigation contrôlée à 375, 768 et 1 440 px. Images optimisées et contrôlées localement. Vérifier la version publiée sur téléphone réel et revoir la palette de la page Charte graphique. |
 
 ## Recette du 23 décembre 2026
 
@@ -46,6 +46,14 @@ Les deux liens de l’accueil (`index.astro`) et les deux liens vers le formulai
 4. Livrer un rapport par événement et emplacement avec l’accès exact dans l’outil retenu. Les clics de découverte et de contact représentent des étapes différentes. Aucun ne confirme une réservation ni une vente.
 
 La phase 2 avait été estimée à 5,5 à 11,5 h. Réévaluer cette fourchette après réception des éléments et prise en compte des tests effectués.
+
+## Images adaptées aux écrans · 23 décembre 2026
+
+Astro et Sharp génèrent les variantes WebP pendant la compilation. Les originaux de `public/images` restent disponibles aux mêmes adresses. Publier le dossier `dist` complet, y compris les nouvelles variantes dans `_astro`. Prévoir environ 11 Mo supplémentaires sur l’hébergement pour ces fichiers. Aucun traitement d’image côté serveur à la consultation.
+
+Comparaison locale avec le commit `3d2f51e` dans Chromium, en chargeant toutes les images de chaque page, y compris le pied de page. À 375 px de largeur et densité 2, l’accueil passe de 1 447 à 567 ko, Accompagnements de 1 250 à 509 ko et Contact de 908 à 314 ko. À 1 440 px et densité 1, l’accueil passe de 1 447 à 440 ko. Les mesures portent sur les fichiers image, sans les autres ressources de la page.
+
+Les 17 pages ont été contrôlées à 375 px (densités 1 et 2), 768 px (densité 2) et 1 440 px (densité 1). Les 66 emplacements conservent leurs textes alternatifs et leur disposition. Les variantes référencées sont disponibles. La vérification sur téléphone réel reste à effectuer après publication.
 
 ## Historique des passes antérieures
 

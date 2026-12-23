@@ -1,4 +1,6 @@
 ---
+import planteDetailDuCabinet from "../../public/images/sophro/plante-detail-du-cabinet.webp";
+import cabinetDeSophrologie from "../../public/images/sophro/cabinet-de-sophrologie.webp";
 import QuarterlyRates from "../components/QuarterlyRates.astro";
 import { envol, envolOfferEndLabel, showDiscoveryOffer } from "../data/envol";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -49,7 +51,8 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
         </div>
 
         <VerticalImageCard
-          src="/images/sophro/cabinet-de-sophrologie.webp"
+          loading="eager"
+          src={cabinetDeSophrologie}
           alt="Cabinet de sophrologie à Loudéac"
           ratio="4 / 5"
           objectPosition="center"
@@ -552,7 +555,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
       </section>
 
       <ScrollBlurImage
-        src="/images/sophro/plante-detail-du-cabinet.webp"
+        src={planteDetailDuCabinet}
         alt=""
       />
 

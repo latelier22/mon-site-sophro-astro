@@ -1,7 +1,9 @@
 ---
+import Photo from "./Photo.astro";
 const {
   src,
   alt = "",
+  loading = "lazy",
   href = "",
   objectPosition = "center",
   ratio = "4 / 5",
@@ -30,10 +32,10 @@ const Tag = href ? "a" : "article";
   `}
 >
   <div class="vertical-image-card__image" style={`aspect-ratio:${ratio};`}>
-    <img
+    <Photo
       src={src}
       alt={alt}
-      loading="lazy"
+      loading={loading}
       style={`object-position:${objectPosition};`}
     />
   </div>

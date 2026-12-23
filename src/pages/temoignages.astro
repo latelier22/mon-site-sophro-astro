@@ -1,4 +1,6 @@
 ---
+import portraitCarnet from "../../public/images/sophro/alexandra-assise-carnet.webp";
+import boisDeCerisiers from "../../public/images/sophro/bois-de-cerisiers.webp";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -42,7 +44,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
     <!-- BANDEAU CONSERVÉ -->
     <section class="mt-8">
       <WideImageBanner
-        src="/images/sophro/bois-de-cerisiers.webp"
+        src={boisDeCerisiers}
         alt="Chemin bordé de cerisiers, symbole d’apaisement et de renouveau"
         ratio="16 / 6"
         objectPosition="center"
@@ -53,7 +55,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
     <!-- PHOTO UNIQUE + TEXTE PERSONNEL -->
     <section class="mt-8 grid lg:grid-cols-[0.8fr_1.2fr] gap-6 md:gap-8 items-stretch">
       <VerticalImageCard
-        src="/images/sophro/alexandra-assise-carnet.webp"
+        src={portraitCarnet}
         alt="Alexandra Coirier assise avec son carnet"
         ratio="4 / 5"
         objectPosition="center"

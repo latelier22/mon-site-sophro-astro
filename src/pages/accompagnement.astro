@@ -1,4 +1,6 @@
 ---
+import retrouverSonEquilibre from "../../public/images/sophro/retrouver-son-equilibre.webp";
+import seReconnecterASoi from "../../public/images/sophro/se-reconnecter-a-soi.webp";
 import QuarterlyRates from "../components/QuarterlyRates.astro";
 import { envol, envolOfferEndLabel, showDiscoveryOffer } from "../data/envol";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -21,7 +23,8 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
       <!-- INTRO -->
       <section class="grid lg:grid-cols-[0.75fr_1.25fr] gap-8 items-stretch">
         <VerticalImageCard
-          src="/images/sophro/se-reconnecter-a-soi.webp"
+          loading="eager"
+          src={seReconnecterASoi}
           alt="Respiration et centration pendant un accompagnement en sophrologie"
           ratio="10 / 15"
           objectPosition="center 35%"
@@ -328,7 +331,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
           </div>
 
           <VerticalImageCard
-            src="/images/sophro/retrouver-son-equilibre.webp"
+            src={retrouverSonEquilibre}
             alt="Se reconnecter à soi et retrouver son équilibre avec la sophrologie"
             ratio="4 / 5"
             objectPosition="center 35%"
