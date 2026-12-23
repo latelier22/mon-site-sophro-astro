@@ -5,7 +5,6 @@ import Footer from "../components/Footer.astro";
 import ScrollReveal from "../components/ScrollReveal.astro";
 import CalendlyButton from "../components/CalendlyButton.astro";
 import VerticalImageCard from "../components/VerticalImageCard.astro";
-import SquareFadeLogo from "../components/SquareFadeLogo.astro";
 ---
 
 <BaseLayout
@@ -29,65 +28,37 @@ import SquareFadeLogo from "../components/SquareFadeLogo.astro";
         <div class="mx-auto max-w-7xl px-4 sm:px-6 py-12 md:py-20 w-full">
           <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div class="slide-right">
-              <div
-                class="inline-flex items-center gap-2 rounded-full bg-white/60 px-4 py-2 text-sm text-[var(--brown-soft)] soft-card"
-              >
-                <span class="h-2.5 w-2.5 rounded-full bg-[var(--brown-soft)]"></span>
-                Se faire accompagner par une sophrologue certifiée
-              </div>
-
               <h1
                 class="mt-6 text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight text-[var(--brown-deep)]"
               >
                 Apaiser enfin l’anxiété
               </h1>
 
-              <p
-                class="mt-4 text-xl sm:text-2xl text-[var(--brown-soft)] leading-relaxed"
-              >
-                La sérénité, la confiance, la paix intérieure… c’est possible.
-                Pour de vrai.
+              <p class="mt-4 text-xl sm:text-2xl text-[var(--brown-deep)] leading-relaxed">
+                Sophrologue à Loudéac – Accompagnement du stress, de l'anxiété et de la surcharge émotionnelle
               </p>
 
-              <p
-                class="mt-6 max-w-xl text-lg leading-relaxed text-[var(--text)]"
-              >
-                <strong class="font-semibold text-[var(--brown-deep)]">Sophrologue à Loudéac</strong>,
-                spécialisée en
-                <strong class="font-semibold text-[var(--brown-deep)]">stress</strong>,
-                <strong class="font-semibold text-[var(--brown-deep)]">anxiété</strong>
-                et <strong class="font-semibold text-[var(--brown-deep)]">émotions</strong>
-                — en Centre-Bretagne.
-              </p>
+              <div class="mt-6 space-y-4 text-lg leading-relaxed text-[var(--text)]">
+                <p>Quand le stress devient permanent, que le mental ne s'arrête plus, que le sommeil se fragilise ou que les émotions prennent trop de place, retrouver son équilibre peut devenir difficile.</p>
+                <p>J'accompagne les adultes qui traversent ces périodes de tension et de débordement émotionnel, à travers des séances individuelles au cabinet, adaptées à leur histoire et à leurs besoins.</p>
+                <p>Mon approche personnalisée et progressive vous aide à apaiser le stress, retrouver des espaces de calme et mobiliser vos propres ressources.</p>
+                <p>L'objectif ? Retrouver progressivement plus de sérénité dans votre quotidien, sans pression et à votre rythme.</p>
+              </div>
 
               <div class="mt-8 flex flex-wrap gap-4">
-                <CalendlyButton
-                  label="Prendre rendez-vous"
-                  className="px-6 py-3"
-                  url="https://calendly.com/alexandracoirier-sophrologue/?hide_gdpr_banner=1&primary_color=9a6750&text_color=5e4a42&background_color=f8f2ef"
-                />
-
-                <a
-                  href="/anxiete-stress-emotions"
-                  class="soft-btn border border-[var(--brown-soft)]/20 bg-white/70 px-7 py-3.5 text-[var(--brown-deep)] hover:bg-white"
-                >
-                  Comprendre l’anxiété
+                <a href="/accompagnement#offre-decouverte-envol" class="soft-btn border border-[var(--brown-soft)]/20 bg-white/70 px-6 py-3 text-[var(--brown-deep)] hover:bg-white">
+                  Découvrir le parcours ENVOL
                 </a>
-
-                <a
-                  href="/a-quoi-s-attendre"
-                  class="soft-btn border border-[var(--brown-soft)]/20 bg-white/70 px-7 py-3.5 text-[var(--brown-deep)] hover:bg-white"
-                >
-                  À quoi s’attendre
+                <a href="/accompagnement#bon-cadeau" class="soft-btn border border-[var(--brown-soft)]/20 bg-white/70 px-6 py-3 text-[var(--brown-deep)] hover:bg-white">
+                  OFFRIR UN BON CADEAU
                 </a>
               </div>
             </div>
 
-            <SquareFadeLogo
+            <img
               src="/images/sophro-hero.webp"
-              logo="/images/sophro-hero.webp"
               alt=""
-              duration="8s"
+              class="aspect-square w-full rounded-[2rem] object-cover"
             />
           </div>
         </div>
@@ -113,15 +84,14 @@ import SquareFadeLogo from "../components/SquareFadeLogo.astro";
           <h2
             class="text-3xl md:text-4xl font-semibold text-[var(--brown-deep)]"
           >
-            Tu en as assez de te sentir submergée ? Il est temps de t’offrir un
-            vrai moment pour toi.
+            Vous en avez assez de vous sentir submergé ? Il est temps de vous accorder un moment pour vous.
           </h2>
 
           <p class="mt-6 text-lg leading-relaxed text-[var(--text)]">
-            Tu te dis parfois que tu es
-            <strong class="font-semibold text-[var(--brown-deep)]">« née anxieuse »</strong>,
+            Vous avez parfois l’impression d’être
+            <strong class="font-semibold text-[var(--brown-deep)]">« de nature anxieuse »</strong>,
             comme si c’était une fatalité. Toujours en train d’anticiper, de ressasser,
-            d’imaginer le pire même quand tout va bien… et ça t’épuise.
+            d’imaginer le pire même quand tout va bien… et cela vous épuise.
           </p>
 
           <details class="mt-6 rounded-[1.5rem] bg-white/70 p-5">
@@ -133,8 +103,8 @@ import SquareFadeLogo from "../components/SquareFadeLogo.astro";
 
             <div class="mt-4 space-y-4 leading-relaxed text-[var(--text)]">
               <p>
-                Tu ressens ce mal-être diffus, cette perte de sens : « Je ne me
-                reconnais plus. » « Je n’ai plus envie de rien. » Tes
+                Vous ressentez ce mal-être diffus, cette perte de sens : « Je ne me
+                reconnais plus. » « Je n’ai plus envie de rien. » Vos
                 <strong class="font-semibold text-[var(--brown-deep)]">émotions débordent</strong> :
                 hypersensibilité, culpabilité, peur de l’échec,
                 <strong class="font-semibold text-[var(--brown-deep)]">charge mentale</strong>
@@ -142,8 +112,8 @@ import SquareFadeLogo from "../components/SquareFadeLogo.astro";
               </p>
 
               <p>
-                Dans tes relations, tu te sens parfois en décalage, comme une
-                éponge émotionnelle face aux autres. Et ton corps, lui aussi,
+                Dans vos relations, vous vous sentez parfois en décalage, comme une
+                éponge émotionnelle face aux autres. Et votre corps, lui aussi,
                 crie « stop » :
                 <strong class="font-semibold text-[var(--brown-deep)]">fatigue</strong>,
                 tensions, douleurs,
@@ -151,15 +121,14 @@ import SquareFadeLogo from "../components/SquareFadeLogo.astro";
               </p>
 
               <p class="font-medium text-[var(--brown-deep)]">
-                Au fond, tu ne veux pas “tout changer” — tu veux simplement te
-                sentir bien, reprendre confiance, retrouver ta joie, ton élan,
-                ton équilibre, et vivre en paix avec toi-même et avec les
-                autres.
+                Au fond, vous souhaitez simplement vous sentir bien, reprendre confiance,
+                retrouver votre joie, votre élan et votre équilibre, et vivre en paix
+                avec vous-même et avec les autres.
               </p>
 
               <p>
-                La bonne nouvelle, c’est que rien n’est figé. Tu peux apprendre
-                à comprendre ce qui se passe en toi, à
+                La bonne nouvelle, c’est que rien n’est figé. Vous pouvez apprendre
+                à comprendre ce qui se passe en vous, à
                 <strong class="font-semibold text-[var(--brown-deep)]">apaiser ce tumulte intérieur</strong>
                 et à réinstaller un
                 <strong class="font-semibold text-[var(--brown-deep)]">équilibre durable</strong>.
@@ -167,20 +136,6 @@ import SquareFadeLogo from "../components/SquareFadeLogo.astro";
             </div>
           </details>
 
-          <div class="mt-8 flex flex-wrap gap-4">
-            <a
-              href="/anxiete-stress-emotions"
-              class="soft-btn border border-[var(--brown-soft)]/20 bg-white/70 px-7 py-3.5 text-[var(--brown-deep)] hover:bg-white"
-            >
-              Comprendre ce que je ressens
-            </a>
-
-            <CalendlyButton
-              label="Prendre rendez-vous"
-              className="px-6 py-3"
-              url="https://calendly.com/alexandracoirier-sophrologue/?hide_gdpr_banner=1&primary_color=9a6750&text_color=5e4a42&background_color=f8f2ef"
-            />
-          </div>
         </div>
       </div>
     </section>
@@ -193,13 +148,13 @@ import SquareFadeLogo from "../components/SquareFadeLogo.astro";
               <h2
                 class="text-3xl md:text-4xl font-semibold text-[var(--brown-deep)]"
               >
-                Et si tu décidais de reprendre les rênes ?
+                Et si vous décidiez de reprendre les rênes ?
               </h2>
 
               <ul class="mt-8 space-y-4 text-[var(--text)] leading-relaxed">
                 <li class="rounded-[1.25rem] bg-white/70 px-5 py-4">
-                  Tu sens bien que vivre ainsi t’épuise et t’empêche d’être à
-                  l’aise dans tes relations, au travail ou dans ta vie
+                  Vous sentez que vivre ainsi vous épuise et vous empêche d’être à
+                  l’aise dans vos relations, au travail ou dans votre vie
                   personnelle.
                 </li>
                 <li class="rounded-[1.25rem] bg-white/70 px-5 py-4">
@@ -212,11 +167,11 @@ import SquareFadeLogo from "../components/SquareFadeLogo.astro";
                   La <strong class="font-semibold text-[var(--brown-deep)]">sophrologie</strong>
                   donne des
                   <strong class="font-semibold text-[var(--brown-deep)]">outils concrets</strong>
-                  et simples pour apaiser tes émotions et retrouver une clarté intérieure.
+                  et simples pour apaiser vos émotions et retrouver une clarté intérieure.
                 </li>
                 <li class="rounded-[1.25rem] bg-white/70 px-5 py-4">
-                  Tu peux reprendre confiance, avancer pas à pas et retrouver la
-                  simplicité d’être bien avec toi-même.
+                  Vous pouvez reprendre confiance, avancer pas à pas et retrouver la
+                  simplicité d’être bien avec vous-même.
                 </li>
               </ul>
 
@@ -225,7 +180,7 @@ import SquareFadeLogo from "../components/SquareFadeLogo.astro";
                   href="/anxiete-stress-emotions"
                   class="soft-btn border border-[var(--brown-soft)]/20 bg-white/70 px-7 py-3.5 text-[var(--brown-deep)] hover:bg-white"
                 >
-                  En savoir plus sur l’anxiété
+                  Comment je vous aide
                 </a>
               </div>
             </div>
@@ -265,9 +220,9 @@ import SquareFadeLogo from "../components/SquareFadeLogo.astro";
 
               <ul class="mt-8 space-y-4 text-[var(--text)]">
                 <li class="rounded-[1.25rem] bg-white/70 px-5 py-4">
-                  Te réveiller sans boule au ventre et sans
+                  Vous réveiller sans boule au ventre et sans
                   <strong class="font-semibold text-[var(--brown-deep)]">angoisse</strong>
-                  qui t’épuise avant même que la journée ne commence.
+                  qui vous épuise avant même que la journée ne commence.
                 </li>
                 <li class="rounded-[1.25rem] bg-white/70 px-5 py-4">
                   Retrouver la
@@ -277,12 +232,12 @@ import SquareFadeLogo from "../components/SquareFadeLogo.astro";
                 <li class="rounded-[1.25rem] bg-white/70 px-5 py-4">
                   Vivre des
                   <strong class="font-semibold text-[var(--brown-deep)]">relations plus apaisées</strong>
-                  et te sentir plus libre d’être toi-même.
+                  et vous sentir plus libre d’être vous-même.
                 </li>
                 <li class="rounded-[1.25rem] bg-white/70 px-5 py-4">
                   Sentir les
                   <strong class="font-semibold text-[var(--brown-deep)]">crises d’angoisse</strong>
-                  perdre peu à peu en intensité jusqu’à ne plus dicter tes choix.
+                  perdre peu à peu en intensité jusqu’à ne plus dicter vos choix.
                 </li>
               </ul>
 
@@ -302,14 +257,8 @@ import SquareFadeLogo from "../components/SquareFadeLogo.astro";
 
     <section class="mx-auto max-w-7xl px-0 sm:px-6 py-6 md:py-14">
       <div class="soft-card rounded-[1.5rem] md:rounded-[2.5rem] p-5 md:p-10 zoom-in">
-        <p class="text-sm uppercase tracking-[0.25em] text-[var(--brown-soft)]">
+        <h2 class="text-3xl md:text-4xl font-semibold text-[var(--brown-deep)]">
           Mon approche
-        </p>
-
-        <h2
-          class="mt-4 text-3xl md:text-4xl font-semibold text-[var(--brown-deep)]"
-        >
-          Alexandra Coirier, sophrologue — stress, anxiété et émotions
         </h2>
 
         <div class="mt-8 grid md:grid-cols-3 gap-6">
@@ -319,7 +268,7 @@ import SquareFadeLogo from "../components/SquareFadeLogo.astro";
             </h3>
             <p class="mt-3 text-[var(--text)]">
               Dès la première séance, un temps d’écoute attentif pour comprendre
-              tes difficultés, tes ressentis et tes objectifs.
+              vos difficultés, vos ressentis et vos objectifs.
             </p>
           </div>
 
@@ -340,42 +289,11 @@ import SquareFadeLogo from "../components/SquareFadeLogo.astro";
               Ancrer
             </h3>
             <p class="mt-3 text-[var(--text)]">
-              Tu repars avec des supports concrets pour progresser à ton rythme
+              Vous repartez avec des supports concrets pour progresser à votre rythme
               entre les séances.
             </p>
           </div>
         </div>
-
-        <details class="mt-8 rounded-[1.5rem] bg-white/70 p-5">
-          <summary
-            class="cursor-pointer font-semibold text-[var(--brown-deep)]"
-          >
-            Voir le détail de mon approche
-          </summary>
-
-          <div class="mt-4 space-y-4 text-[var(--text)] leading-relaxed">
-            <p>
-              Mon approche est globale :
-              <strong class="font-semibold text-[var(--brown-deep)]">corps, esprit et émotions</strong>.
-              Je t’aide à apaiser les tensions, clarifier les situations bloquées
-              et renforcer les ressources déjà présentes en toi.
-            </p>
-
-            <p>
-              Nous travaillons ensemble sur des
-              <strong class="font-semibold text-[var(--brown-deep)]">techniques simples</strong>
-              que tu peux reproduire au quotidien. Parfois c’est la pratique,
-              parfois c’est l’échange qui prime.
-            </p>
-
-            <p>
-              Mon but est que tu retrouves
-              <strong class="font-semibold text-[var(--brown-deep)]">calme</strong>,
-              <strong class="font-semibold text-[var(--brown-deep)]">sécurité intérieure</strong>,
-              clarté et énergie, tout en restant actrice de ton parcours.
-            </p>
-          </div>
-        </details>
 
         <div class="mt-8 flex flex-wrap gap-4">
           <a
@@ -391,70 +309,8 @@ import SquareFadeLogo from "../components/SquareFadeLogo.astro";
           >
             Qui suis-je ?
           </a>
-
-          <CalendlyButton
-            label="Prendre rendez-vous"
-            className="px-6 py-3"
-            url="https://calendly.com/alexandracoirier-sophrologue/?hide_gdpr_banner=1&primary_color=9a6750&text_color=5e4a42&background_color=f8f2ef"
-          />
         </div>
       </div>
-
-      <section class="mt-8 soft-card rounded-[2.5rem] overflow-hidden fade-in">
-        <div class="grid lg:grid-cols-2 items-stretch">
-          <VerticalImageCard
-            src="/images/parent-enfant.webp"
-            alt="Séance parent enfant en sophrologie pour apaiser les émotions"
-            ratio="4 / 5"
-            objectPosition="center 40%"
-            animation="slide-right"
-            className="h-full"
-          />
-
-          <div class="p-8 md:p-10 flex flex-col justify-center slide-left">
-            <p
-              class="text-sm uppercase tracking-[0.25em] text-[var(--brown-soft)]"
-            >
-              Parent · Enfant
-            </p>
-
-            <h2
-              class="mt-4 text-3xl md:text-4xl font-semibold text-[var(--brown-deep)]"
-            >
-              Avancer ensemble, en douceur
-            </h2>
-
-            <p class="mt-5 leading-relaxed text-[var(--text)]">
-              Certaines périodes peuvent être sensibles pour un enfant comme
-              pour un parent :
-              <strong class="font-semibold text-[var(--brown-deep)]">émotions fortes</strong>,
-              fatigue, stress, besoin de retrouver un lien plus apaisé.
-            </p>
-
-            <p class="mt-4 leading-relaxed text-[var(--text)]">
-              Les <strong class="font-semibold text-[var(--brown-deep)]">séances parent-enfant</strong>
-              offrent un espace sécurisant pour se déposer, mieux se comprendre
-              et retrouver ensemble plus de calme et de confiance.
-            </p>
-
-            <div class="mt-8 flex flex-wrap gap-4">
-              <a
-                href="/accompagnement"
-                class="soft-btn border border-[var(--brown-soft)]/20 bg-white/70 px-7 py-3.5 text-[var(--brown-deep)] hover:bg-white"
-              >
-                Découvrir les accompagnements
-              </a>
-
-              <a
-                href="/contact"
-                class="soft-btn bg-[var(--brown-soft)] text-white px-7 py-3.5 font-medium hover:bg-[var(--brown-deep)]"
-              >
-                Me contacter
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
     </section>
 
     <section class="mx-auto max-w-7xl px-0 sm:px-6 py-6 md:py-14">
@@ -514,112 +370,6 @@ import SquareFadeLogo from "../components/SquareFadeLogo.astro";
       </div>
     </section>
 
-    <section class="mx-auto max-w-7xl px-0 sm:px-6 py-6 md:py-14">
-      <div class="grid lg:grid-cols-2 gap-8 items-start">
-        <div class="soft-card rounded-[1.5rem] md:rounded-[2.5rem] p-5 md:p-10 slide-right">
-          <h2
-            class="text-3xl md:text-4xl font-semibold text-[var(--brown-deep)]"
-          >
-            Est-ce que la sophrologie est faite pour toi ?
-          </h2>
-
-          <ul class="mt-8 space-y-4 text-[var(--text)]">
-            <li class="rounded-[1.25rem] bg-white/70 px-5 py-4">
-              Tu sens que tu ne peux plus continuer ainsi et que tu as besoin de
-              retrouver souffle, énergie et sérénité.
-            </li>
-            <li class="rounded-[1.25rem] bg-white/70 px-5 py-4">
-              Tu cherches à comprendre ce qui se passe en toi plutôt que de
-              subir tes
-              <strong class="font-semibold text-[var(--brown-deep)]">émotions</strong>,
-              tes peurs ou tes crises.
-            </li>
-            <li class="rounded-[1.25rem] bg-white/70 px-5 py-4">
-              Tu recherches une pratique incarnée avec des
-              <strong class="font-semibold text-[var(--brown-deep)]">outils concrets</strong>
-              pour te recentrer et t’ancrer dans le présent.
-            </li>
-            <li class="rounded-[1.25rem] bg-white/70 px-5 py-4">
-              Tu souhaites compléter un suivi psychologique ou t’offrir une
-              alternative aux solutions médicamenteuses.
-            </li>
-          </ul>
-
-          <p class="mt-8 italic text-[var(--brown-soft)]">
-            « La vie, ce n’est pas d’attendre que les orages passent, c’est
-            d’apprendre comment danser sous la pluie. »
-          </p>
-
-          <div class="mt-8 flex flex-wrap gap-4">
-            <a
-              href="/sophrologie-pour-qui"
-              class="soft-btn border border-[var(--brown-soft)]/20 bg-white/70 px-7 py-3.5 text-[var(--brown-deep)] hover:bg-white"
-            >
-              Voir si c’est fait pour moi
-            </a>
-
-            <CalendlyButton
-              label="Prendre rendez-vous"
-              className="px-6 py-3"
-              url="https://calendly.com/alexandracoirier-sophrologue/?hide_gdpr_banner=1&primary_color=9a6750&text_color=5e4a42&background_color=f8f2ef"
-            />
-          </div>
-        </div>
-
-        <div class="soft-card rounded-[1.5rem] md:rounded-[2.5rem] p-5 md:p-10 slide-left">
-          <h2
-            class="text-3xl md:text-4xl font-semibold text-[var(--brown-deep)]"
-          >
-            Tarifs
-          </h2>
-
-          <div class="mt-8 space-y-4">
-            <div
-              class="rounded-[1.5rem] bg-white/70 p-5 flex items-center justify-between gap-4"
-            >
-              <span>Première séance</span>
-              <strong class="text-[var(--brown-deep)]">60 €</strong>
-            </div>
-
-            <div
-              class="rounded-[1.5rem] bg-white/70 p-5 flex items-center justify-between gap-4"
-            >
-              <span>Séance de suivi</span>
-              <strong class="text-[var(--brown-deep)]">60 €</strong>
-            </div>
-
-            <div
-              class="rounded-[1.5rem] bg-white/70 p-5 flex items-center justify-between gap-4"
-            >
-              <span>Duo parent-enfant</span>
-              <strong class="text-[var(--brown-deep)]">70 €</strong>
-            </div>
-          </div>
-
-          <div class="mt-8 flex flex-wrap gap-4">
-            <a
-              href="/tarifs"
-              class="soft-btn border border-[var(--brown-soft)]/20 bg-white/70 px-7 py-3.5 text-[var(--brown-deep)] hover:bg-white"
-            >
-              Voir tous les tarifs
-            </a>
-
-            <a
-              href="/accompagnement"
-              class="soft-btn border border-[var(--brown-soft)]/20 bg-white/70 px-7 py-3.5 text-[var(--brown-deep)] hover:bg-white"
-            >
-              Voir les accompagnements
-            </a>
-
-            <CalendlyButton
-              label="Prendre rendez-vous"
-              className="px-6 py-3"
-              url="https://calendly.com/alexandracoirier-sophrologue/?hide_gdpr_banner=1&primary_color=9a6750&text_color=5e4a42&background_color=f8f2ef"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <Footer />

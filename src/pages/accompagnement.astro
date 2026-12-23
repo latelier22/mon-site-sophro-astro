@@ -1,4 +1,5 @@
 ---
+import { envol, envolOfferEndLabel } from "../data/envol";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -8,7 +9,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
 
 <BaseLayout
   title="Accompagnements en sophrologie à Loudéac – Alexandra Coirier"
-  description="Séances à l’unité, Parcours Envol et Parcours Harmonie : accompagnement en sophrologie pour apaiser l’anxiété, le stress, la surcharge mentale et retrouver son équilibre à Loudéac."
+  description={`Sophrologie à Loudéac : Parcours ENVOL individuel, ${envol.sessions} séances sur ${envol.weeks} semaines, ${envol.discoveryPrice} € au lieu de ${envol.individualPrice} € jusqu’au ${envolOfferEndLabel} inclus.`}
 >
   <Header />
 
@@ -272,31 +273,17 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
 
         <!-- PARCOURS -->
         <section class="mt-8 grid md:grid-cols-2 gap-6">
-          <div class="soft-card rounded-[2rem] p-8 slide-right">
-            <p class="text-sm uppercase tracking-[0.25em] text-[var(--brown-soft)]">
-              Parcours Envol
-            </p>
-
-            <h2 class="mt-4 text-2xl font-semibold text-[var(--brown-deep)]">
-              Découverte et transformation
+          <section id="bon-cadeau" aria-labelledby="bon-cadeau-titre" class="soft-card scroll-mt-[calc(37.5vw+9rem)] sm:scroll-mt-52 lg:scroll-mt-80 rounded-[2rem] p-8">
+            <h2 id="bon-cadeau-titre" class="text-2xl font-semibold text-[var(--brown-deep)]">
+              Bon cadeau
             </h2>
-
             <p class="mt-5 leading-relaxed text-[var(--text)]">
-              Ce parcours est souvent le point de départ de l’accompagnement.
-              Il aide à <strong class="font-semibold text-[var(--brown-deep)]">apaiser l’anxiété</strong>,
-              se libérer de ce qui pèse,
-              <strong class="font-semibold text-[var(--brown-deep)]">se reconnecter à soi</strong>
-              et amorcer un
-              <strong class="font-semibold text-[var(--brown-deep)]">changement durable</strong>.
+              Offrez une séance de sophrologie personnalisée. Le bon cadeau est valable 6 mois à compter de son achat. Contactez Alexandra pour le commander.
             </p>
-
-            <ul class="mt-5 space-y-3 leading-relaxed text-[var(--text)]">
-              <li>• 6 séances personnalisées, individuelles ou parent-enfant selon les besoins</li>
-              <li>• Solo : 360 €</li>
-              <li>• Duo parent-enfant : 420 €</li>
-              <li>• Paiement possible en 1 ou 2 fois</li>
-            </ul>
-          </div>
+            <a href="/contact#formulaire" class="soft-btn mt-6 bg-[var(--brown-deep)] px-6 py-3 text-white hover:bg-[var(--brown-soft)]">
+              OFFRIR UN BON CADEAU
+            </a>
+          </section>
 
           <div class="soft-card rounded-[2rem] p-8 slide-left">
             <p class="text-sm uppercase tracking-[0.25em] text-[var(--brown-soft)]">
@@ -325,52 +312,25 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
         </section>
 
         <!-- ENVOL DETAIL -->
-        <section class="mt-8 grid lg:grid-cols-[1.15fr_0.85fr] gap-8 items-stretch">
+        <section id="offre-decouverte-envol" aria-labelledby="offre-envol-titre" class="mt-8 scroll-mt-[calc(37.5vw+9rem)] sm:scroll-mt-52 lg:scroll-mt-80 grid lg:grid-cols-[1.15fr_0.85fr] gap-8 items-stretch">
           <div class="soft-card rounded-[2rem] p-8 fade-in flex flex-col justify-center">
-            <p class="text-sm uppercase tracking-[0.25em] text-[var(--brown-soft)]">
-              Parcours Envol
-            </p>
-
-            <h2 class="mt-4 text-2xl font-semibold text-[var(--brown-deep)]">
-              Se reconnecter à soi et retrouver son équilibre
+            <h2 id="offre-envol-titre" class="text-2xl font-semibold text-[var(--brown-deep)]">
+              🌿 OFFRE DÉCOUVERTE – PARCOURS ENVOL
             </h2>
 
             <div class="mt-5 space-y-4 leading-relaxed text-[var(--text)]">
-              <p>
-                Le <strong class="font-semibold text-[var(--brown-deep)]">Parcours Envol</strong>
-                est un <strong class="font-semibold text-[var(--brown-deep)]">accompagnement en sophrologie</strong>
-                conçu pour les personnes qui traversent une période de
-                <strong class="font-semibold text-[var(--brown-deep)]">fatigue</strong>,
-                d’<strong class="font-semibold text-[var(--brown-deep)]">anxiété</strong>,
-                de <strong class="font-semibold text-[var(--brown-deep)]">surcharge mentale</strong>
-                ou de transition dans leur vie.
-              </p>
-
-              <p>
-                Lorsque tout devient trop lourd ou confus, il peut être difficile de savoir
-                par où commencer. Ce parcours offre un espace pour ralentir,
-                <strong class="font-semibold text-[var(--brown-deep)]"> déposer ce qui pèse</strong>
-                et retrouver progressivement plus de
-                <strong class="font-semibold text-[var(--brown-deep)]"> clarté</strong>
-                et de <strong class="font-semibold text-[var(--brown-deep)]">stabilité intérieure</strong>.
-              </p>
-
-              <p>
-                Au fil des séances, vous apprenez à
-                <strong class="font-semibold text-[var(--brown-deep)]">relâcher les tensions</strong>,
-                à mieux comprendre vos
-                <strong class="font-semibold text-[var(--brown-deep)]"> émotions</strong>
-                et à vous
-                <strong class="font-semibold text-[var(--brown-deep)]"> reconnecter à vos ressources</strong>.
-                Pas à pas, votre corps et votre esprit retrouvent un rythme plus apaisé
-                et un nouvel élan peut émerger.
-              </p>
-
-              <p>
-                Le Parcours Envol est une invitation à prendre soin de vous,
-                à votre rythme, dans un cadre soutenant et bienveillant.
-              </p>
+              <p>Un accompagnement individuel personnalisé de {envol.sessions} séances de sophrologie réparties sur {envol.weeks} semaines.</p>
+              <p>Ce parcours s'adresse aux adultes qui rencontrent des difficultés liées à l'anxiété, au stress chronique, au sommeil ou à une charge mentale et émotionnelle importante.</p>
+              <p>L'objectif est de les accompagner progressivement, d'un point de départ vers un mieux-être, davantage d'équilibre, de calme et de sécurité intérieure.</p>
+              <p class="text-xl font-semibold text-[var(--brown-deep)]">{envol.discoveryPrice} € au lieu de {envol.individualPrice} €</p>
+              <p>Offre découverte réservée au parcours individuel, valable jusqu'au <time datetime={envol.offerEndDate}>{envolOfferEndLabel}</time>.</p>
+              <p><strong>ENVOL duo parent-enfant</strong> · {envol.duoPrice} €</p>
+              <p>Paiement possible en 1 ou 2 fois.</p>
             </div>
+
+            <a href="/contact#formulaire" class="soft-btn mt-6 self-start bg-[var(--brown-deep)] px-6 py-3 text-white hover:bg-[var(--brown-soft)]">
+              Me contacter
+            </a>
           </div>
 
           <VerticalImageCard

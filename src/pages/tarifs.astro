@@ -1,4 +1,5 @@
 ---
+import { envol, envolOfferEndLabel } from "../data/envol";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -407,14 +408,14 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
               <strong class="font-semibold text-[var(--brown-deep)]">
                 Découverte et transformation
               </strong>
-              — 6 séances personnalisées. Un suivi structuré avec des outils
+              — {envol.sessions} séances personnalisées. Un suivi structuré avec des outils
               additionnels pour avancer progressivement, apaiser l’anxiété et
               retrouver un équilibre plus durable.
             </p>
 
             <ul class="mt-5 space-y-3 text-[var(--text)] leading-relaxed">
-              <li>• Solo : 360 €</li>
-              <li>• Duo parent-enfant : 420 €</li>
+              <li>• Individuel : {envol.discoveryPrice} € au lieu de {envol.individualPrice} € jusqu’au <time datetime={envol.offerEndDate}>{envolOfferEndLabel}</time> inclus</li>
+              <li>• Duo parent-enfant : {envol.duoPrice} €</li>
               <li>• Paiement possible en 1 ou 2 fois</li>
             </ul>
 
