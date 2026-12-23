@@ -1,6 +1,6 @@
 ---
 import QuarterlyRates from "../components/QuarterlyRates.astro";
-import { envol, envolOfferEndLabel } from "../data/envol";
+import { envol, envolOfferEndLabel, showDiscoveryOffer } from "../data/envol";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -377,7 +377,13 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
             </p>
 
             <ul class="mt-5 space-y-3 text-[var(--text)] leading-relaxed">
-              <li>• Individuel : {envol.discoveryPrice} € au lieu de {envol.individualPrice} € jusqu’au <time datetime={envol.offerEndDate}>{envolOfferEndLabel}</time> inclus</li>
+              <li>
+                • Individuel : {showDiscoveryOffer ? (
+                  <>{envol.discoveryPrice} € au lieu de {envol.individualPrice} € jusqu’au <time datetime={envol.offerEndDate}>{envolOfferEndLabel}</time> inclus</>
+                ) : (
+                  <>{envol.individualPrice} €</>
+                )}
+              </li>
               <li>• Duo parent-enfant : {envol.duoPrice} €</li>
               <li>• Paiement possible en 1 ou 2 fois</li>
             </ul>

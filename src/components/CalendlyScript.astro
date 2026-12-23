@@ -1,6 +1,5 @@
 <script is:inline>
   (() => {
-    const STORAGE_KEY = "ac_cookie_choice";
     let widgetLoading;
 
     function loadCalendly() {
@@ -24,24 +23,14 @@
       return widgetLoading;
     }
 
-    const canUseCalendly = () => {
-      const value = localStorage.getItem(STORAGE_KEY);
-      return value === "accepted" || value === "external";
-    };
-
     const openConsentModal = () => {
       const ok = window.confirm(
-        "Pour ouvrir la prise de rendez-vous Calendly, vous devez autoriser les services externes. Voulez-vous les activer ?"
+        "Autorisez-vous Calendly à s’ouvrir pour prendre rendez-vous ?"
       );
 
       if (!ok) return false;
 
-      localStorage.setItem(STORAGE_KEY, "external");
-      window.dispatchEvent(
-        new CustomEvent("cookie-consent-updated", {
-          detail: { value: "external" },
-        })
-      );
+      window.siteConsent.allowCalendly();
       return true;
     };
 
@@ -64,7 +53,7 @@
       button.addEventListener("click", async () => {
         const url = button.dataset.calendlyUrl;
         if (!url || opening) return;
-        if (!canUseCalendly() && !openConsentModal()) return;
+        if (!window.siteConsent.allowsCalendly() && !openConsentModal()) return;
 
         opening = true;
         try {

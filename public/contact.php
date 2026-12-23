@@ -26,12 +26,12 @@ function clean($value) {
 }
 
 function redirectError() {
-    header("Location: /contact?error=1");
+    header("Location: /contact/?error=1#form-status", true, 303);
     exit;
 }
 
 function redirectSuccess() {
-    header("Location: /contact?success=1");
+    header("Location: /contact/?success=1#form-status", true, 303);
     exit;
 }
 

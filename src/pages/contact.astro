@@ -2,15 +2,12 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import ConfirmSript from "../components/ConfirmScript.astro";
+import ConfirmScript from "../components/ConfirmScript.astro";
 import CalendlyButton from "../components/CalendlyButton.astro";
 import ScrollReveal from "../components/ScrollReveal.astro";
 import SquareFadeLogo from "../components/SquareFadeLogo.astro";
 
-const success = Astro.url.searchParams.get("success");
-const error = Astro.url.searchParams.get("error");
-
-const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
 ---
 
 <BaseLayout
@@ -196,41 +193,36 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
               Écrivez-moi
             </h2>
 
-            <div id="form-status" class="mt-6" hidden></div>
+            <div id="form-status" role="status" tabindex="-1" class="mt-6" hidden></div>
 
             <form id="formulaire" action="/contact.php" method="POST" class="mt-8 space-y-5">
-              <!-- ANTISPAM : champ piège -->
-<div
-  aria-hidden="true"
-  style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;"
->
-  <label for="website">Site internet</label>
-  <input
-    type="text"
-    id="website"
-    name="website"
-    tabindex="-1"
-    autocomplete="off"
-  />
-</div>
+              <div aria-hidden="true" class="sr-only">
+                <label for="website">Site internet</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+              <input type="hidden" id="form_started" name="form_started" />
+              <p id="gift-note" class="font-semibold text-[var(--brown-deep)]" hidden>
+                Demande de bon cadeau · Vous pouvez personnaliser le message ci-dessous.
+              </p>
+              {!turnstileSiteKey && (
+                <p>
+                  Le formulaire est indisponible. Vous pouvez me joindre
+                  <a class="underline" href="mailto:contact@alexandracoirier-sophrologue.fr">par e-mail</a>
+                  ou au <a class="underline" href="tel:+33781528517">07 81 52 85 17</a>.
+                </p>
+              )}
 
-<!-- Heure d'ouverture du formulaire -->
-<input
-  type="hidden"
-  id="form_started"
-  name="form_started"
-  value=""
-/>
-
-              
               <div>
-                <label
+                <label for="contact-nom"
                   class="mb-2 block text-sm font-medium text-[var(--brown-deep)]"
                 >
                   Nom
                 </label>
                 <input
+                  id="contact-nom"
                   name="nom"
+                  autocomplete="name"
+                  minlength="2"
                   type="text"
                   class="input-soft"
                   placeholder="Votre nom"
@@ -240,13 +232,16 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
               </div>
 
               <div>
-                <label
+                <label for="contact-email"
                   class="mb-2 block text-sm font-medium text-[var(--brown-deep)]"
                 >
                   Email
                 </label>
                 <input
+                  id="contact-email"
                   name="email"
+                  autocomplete="email"
+                  maxlength="180"
                   type="email"
                   class="input-soft"
                   placeholder="votre@email.com"
@@ -255,41 +250,45 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
               </div>
 
               <div>
-                <label
+                <label for="contact-telephone"
                   class="mb-2 block text-sm font-medium text-[var(--brown-deep)]"
                 >
-                  Téléphone
+                  Téléphone (facultatif)
                 </label>
                 <input
+                  id="contact-telephone"
                   name="telephone"
-                  type="text"
+                  autocomplete="tel"
+                  maxlength="40"
+                  type="tel"
                   class="input-soft"
                   placeholder="Votre numéro"
                 />
               </div>
 
               <div>
-                <label
+                <label for="contact-message"
                   class="mb-2 block text-sm font-medium text-[var(--brown-deep)]"
                 >
-                  Message
+                  Message (10 caractères minimum)
                 </label>
                 <textarea
+                  id="contact-message"
                   name="message"
+                  minlength="10" maxlength="5000"
                   class="input-soft min-h-[160px] resize-none"
                   placeholder="Expliquez brièvement votre besoin..."
                   required></textarea>
               </div>
-<div class="flex justify-center">
-  <div
-    class="cf-turnstile"
-    data-sitekey={turnstileSiteKey}
-    data-theme="light"
-  ></div>
-</div>
+              {turnstileSiteKey && (
+                <div class="flex justify-center">
+                  <div class="cf-turnstile w-full" data-sitekey={turnstileSiteKey} data-theme="light" data-size="flexible"></div>
+                </div>
+              )}
               <button
                 type="submit"
-                class="soft-btn w-full bg-[var(--brown-soft)] py-4 text-white font-medium hover:bg-[var(--brown-deep)]"
+                disabled={!turnstileSiteKey}
+                class="soft-btn w-full bg-[var(--brown-soft)] py-4 text-white font-medium hover:bg-[var(--brown-deep)] disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Envoyer le message
               </button>
@@ -322,19 +321,9 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
   </main>
 
   <Footer />
-  <ConfirmSript />
+  <ConfirmScript />
   <ScrollReveal />
- <script
-  src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-  async
-  defer
-></script>
-
-<script is:inline>
-  const started = document.getElementById("form_started");
-
-  if (started) {
-    started.value = Math.floor(Date.now() / 1000);
-  }
-</script>
+  {turnstileSiteKey && (
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  )}
 </BaseLayout>

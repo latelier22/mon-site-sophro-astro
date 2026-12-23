@@ -13,8 +13,8 @@ const { title = " Sophrologue", description = "Sophrologue" } = Astro.props;
     <meta name="description" content={description} />
   </head>
   <body id="site-top" class="min-h-screen">
-    <slot />
     <CookieBanner />
+    <slot />
     <CalendlyScript />
   </body>
 </html>

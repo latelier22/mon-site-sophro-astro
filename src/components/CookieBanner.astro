@@ -1,63 +1,87 @@
-<div
-  id="cookie-banner"
-  class="cookie-banner"
-  hidden
->
-  <div class="cookie-banner__inner soft-card">
-    <div class="cookie-banner__text">
-      <p class="cookie-banner__title">Respect de votre vie privée</p>
-      <p>
-        Ce site utilise des services externes, notamment pour la prise de rendez-vous avec Calendly.
-        Vous pouvez accepter, refuser, ou autoriser uniquement ces services externes.
-      </p>
+<aside id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
+  <div class="cookie-banner__inner">
+    <div>
+      <p id="cookie-title">Vos préférences de cookies</p>
+      <p>Pour prendre rendez-vous ici, autorisez le service externe Calendly.</p>
     </div>
-
     <div class="cookie-banner__actions">
-      <button type="button" class="cookie-btn cookie-btn--ghost" data-cookie-choice="refused">
-        Refuser
-      </button>
-      <button type="button" class="cookie-btn cookie-btn--soft" data-cookie-choice="external">
-        Services externes
-      </button>
-      <button type="button" class="cookie-btn cookie-btn--primary" data-cookie-choice="accepted">
-        Tout accepter
-      </button>
+      <button type="button" class="cookie-btn" data-cookie-choice="refused">Refuser</button>
+      <button type="button" class="cookie-btn" data-cookie-choice="external">Calendly seul</button>
+      <button type="button" class="cookie-btn" data-cookie-choice="accepted">Tout accepter</button>
     </div>
   </div>
-</div>
+</aside>
 
 <script is:inline>
   (() => {
-    const STORAGE_KEY = "ac_cookie_choice";
-
+    const key = "ac_cookie_choice";
     const banner = document.getElementById("cookie-banner");
-    if (!banner) return;
-
-    const current = localStorage.getItem(STORAGE_KEY);
-
-    if (!current) {
-      banner.hidden = false;
-      requestAnimationFrame(() => banner.classList.add("is-visible"));
+    const choices = Array.from(banner.querySelectorAll("[data-cookie-choice]"));
+    let opener;
+    let choice;
+    function syncChoice() {
+      try {
+        choice = localStorage.getItem(key);
+      } catch {
+        // Si le stockage est bloqué, le choix reste valable pour cette page.
+      }
+      banner.hidden = choices.some(btn => btn.dataset.cookieChoice === choice);
     }
 
-    window.addEventListener("cookie-consent-updated", () => {
-      banner.classList.remove("is-visible");
-      setTimeout(() => {
-        banner.hidden = true;
-      }, 250);
+    syncChoice();
+    window.addEventListener("pageshow", event => {
+      if (event.persisted) syncChoice();
+    });
+    window.addEventListener("storage", event => {
+      if (event.key === key || event.key === null) syncChoice();
     });
 
-    banner.querySelectorAll("[data-cookie-choice]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const value = btn.getAttribute("data-cookie-choice");
-        localStorage.setItem(STORAGE_KEY, value || "refused");
+    // Garder les derniers liens et les champs au clavier au-dessus du bandeau.
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => {
+        const space = banner.hidden ? 0 : innerHeight - banner.getBoundingClientRect().top + 8;
+        document.documentElement.style.setProperty("--cookie-space", space + "px");
+      }).observe(banner);
+    }
 
-        window.dispatchEvent(
-          new CustomEvent("cookie-consent-updated", {
-            detail: { value },
-          })
-        );
+    function choose(value) {
+      choice = value;
+      try {
+        localStorage.setItem(key, value);
+      } catch {
+        // Aucun stockage persistant disponible.
+      }
+      banner.hidden = true;
+      opener?.focus();
+      opener = null;
+      window.dispatchEvent(new CustomEvent("cookie-consent-updated", { detail: { value } }));
+    }
+
+    window.siteConsent = {
+      allowsCalendly: () => choice === "external" || choice === "accepted",
+      allowCalendly: () => choose("external"),
+    };
+
+    choices.forEach(btn => btn.addEventListener("click", () => choose(btn.dataset.cookieChoice)));
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const manage = document.getElementById("manage-cookies");
+      if (!manage) return;
+      manage.hidden = false;
+      manage.addEventListener("click", () => {
+        opener = manage;
+        banner.hidden = false;
+        const current = choices.find(btn => btn.dataset.cookieChoice === choice);
+        (current || choices[0]).focus({ preventScroll: true });
       });
+    });
+
+    banner.addEventListener("keydown", event => {
+      if (event.key === "Escape" && opener && choice) {
+        banner.hidden = true;
+        opener.focus();
+        opener = null;
+      }
     });
   })();
 </script>

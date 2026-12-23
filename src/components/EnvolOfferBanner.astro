@@ -1,17 +1,21 @@
 ---
+import { envol, envolOfferEndLabel, showDiscoveryOffer } from "../data/envol";
+
 const { placement = "top" } = Astro.props;
 ---
 
-<aside class:list={["envol-banner", { "envol-banner-bottom": placement === "bottom" }]} aria-label="Offre découverte Parcours Envol">
-  <div class="envol-banner-content">
-    <div>
-      <p class="envol-banner-title"><span aria-hidden="true">🌿</span> Offre découverte – Parcours Envol</p>
-      <p class="envol-banner-details">6 séances personnalisées sur 2 mois · <strong>300 € au lieu de 360 €</strong> · 60 € d’économie</p>
-      <p class="envol-banner-date">Jusqu’au 15 novembre 2026</p>
+{showDiscoveryOffer && (
+  <aside class:list={["envol-banner", { "envol-banner-bottom": placement === "bottom" }]} aria-label="Offre découverte Parcours Envol">
+    <div class="envol-banner-content">
+      <div>
+        <p class="envol-banner-title"><span aria-hidden="true">🌿</span> Offre découverte – Parcours Envol</p>
+        <p class="envol-banner-details">Individuel · {envol.sessions} séances sur {envol.weeks} semaines · <strong>{envol.discoveryPrice} € au lieu de {envol.individualPrice} €</strong></p>
+        <p class="envol-banner-date">Jusqu’au {envolOfferEndLabel} inclus</p>
+      </div>
+      <a href="/accompagnement#offre-decouverte-envol">Découvrir l’offre</a>
     </div>
-    <a href="/accompagnement#offre-decouverte-envol">Découvrir l’offre</a>
-  </div>
-</aside>
+  </aside>
+)}
 
 <style>
   .envol-banner {
