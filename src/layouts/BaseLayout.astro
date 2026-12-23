@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import CalendlyScript from "../components/CalendlyScript.astro";
 import CookieBanner from "../components/CookieBanner.astro";
 const { title = " Sophrologue", description = "Sophrologue" } = Astro.props;
 ---
@@ -10,18 +11,10 @@ const { title = " Sophrologue", description = "Sophrologue" } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-
-    <link
-      href="https://calendly.com/assets/external/widget.css"
-      rel="stylesheet"
-    />
-    <script
-      src="https://calendly.com/assets/external/widget.js"
-      type="text/javascript"
-    ></script>
   </head>
   <body id="site-top" class="min-h-screen">
     <slot />
     <CookieBanner />
+    <CalendlyScript />
   </body>
 </html>

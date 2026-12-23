@@ -14,7 +14,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
   <Header />
 
   <main>
-    <section class="mx-auto max-w-7xl px-4 sm:px-6 py-16">
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 py-8 md:py-12">
       <section class="relative overflow-hidden min-h-[40vh] flex items-center">
         <div
           class="absolute left-10 top-24 h-40 w-40 rounded-full bg-[var(--rose-powder)]/40 blur-3xl float-slow"
@@ -25,11 +25,11 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
         >
         </div>
 
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 py-12 md:py-20 w-full">
+        <div class="relative w-full">
           <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-            <div class="slide-right">
+            <div class="min-w-0">
               <h1
-                class="mt-6 text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight text-[var(--brown-deep)]"
+                class="home-title font-semibold text-[var(--brown-deep)]"
               >
                 Apaiser enfin l’anxiété
               </h1>
@@ -46,7 +46,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
               </div>
 
               <div class="mt-8 flex flex-wrap gap-4">
-                <a href="/accompagnement#offre-decouverte-envol" class="soft-btn border border-[var(--brown-soft)]/20 bg-white/70 px-6 py-3 text-[var(--brown-deep)] hover:bg-white">
+                <a href="/accompagnement#offre-decouverte-envol" class="soft-btn text-white">
                   Découvrir le parcours ENVOL
                 </a>
                 <a href="/accompagnement#bon-cadeau" class="soft-btn border border-[var(--brown-soft)]/20 bg-white/70 px-6 py-3 text-[var(--brown-deep)] hover:bg-white">

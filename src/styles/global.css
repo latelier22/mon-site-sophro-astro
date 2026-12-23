@@ -128,7 +128,98 @@
 
 /* Base */
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+main, footer {
+  overflow-wrap: anywhere;
+}
+
+main .grid > * {
+  min-width: 0;
+}
+
+main :is(h1, h2, h3) {
+  text-wrap: balance;
+  line-height: 1.22;
+  hyphens: auto;
+}
+
+main h1 {
+  font-size: clamp(2rem, 1.5rem + 2.2vw, 3rem);
+  letter-spacing: -0.025em;
+}
+
+main h1.home-title {
+  font-size: clamp(2.25rem, 1.6rem + 2.7vw, 3.75rem);
+}
+
+main h2 {
+  letter-spacing: -0.015em;
+}
+
+main p {
+  text-wrap: pretty;
+}
+
+main p.uppercase, footer p.uppercase {
+  color: var(--brown-deep);
+  letter-spacing: 0.15em;
+  line-height: 1.5;
+}
+
+main .soft-btn, footer .soft-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 3rem;
+  padding: 0.8rem 1.5rem;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+main .soft-btn.text-white, .cookie-btn--primary {
+  background: var(--brown-deep);
+}
+
+main .soft-btn.text-white:hover, .cookie-btn--primary:hover {
+  background: #39484c;
+}
+
+@media (max-width: 639px) {
+  main .soft-card:is(.p-6, .p-8, .p-10) {
+    padding: 1.25rem;
+    border-radius: 1.5rem;
+  }
+
+  main .soft-card .soft-card {
+    padding: 1rem;
+  }
+
+  main h2 {
+    font-size: clamp(1.375rem, 1.1rem + 1.4vw, 1.625rem);
+  }
+
+  main .soft-btn {
+    width: 100%;
+    padding-inline: 1rem;
+  }
+
+  main .grid.gap-8 {
+    gap: 1.25rem;
+  }
 }
 
 body {
@@ -173,7 +264,7 @@ body {
 
 .soft-btn {
   border-radius: 9999px;
-  transition: all 0.35s ease;
+  transition: background-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
 }
 
 .soft-btn:hover {
@@ -238,37 +329,30 @@ body {
   animation: floatSlow 7s ease-in-out infinite;
 }
 
-/* Reveal */
-.fade-in,
-.zoom-in,
-.slide-left,
-.slide-right {
-  opacity: 0;
-  transition: opacity 0.9s ease, transform 0.9s ease;
+/* Le contenu reste lisible même si le script ne se charge pas. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-pending {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+
+  .reveal-pending.zoom-in {
+    transform: scale(0.97);
+  }
+
+  .visible:is(.fade-in, .zoom-in, .slide-left, .slide-right) {
+    transition: opacity 450ms ease, transform 450ms ease;
+  }
 }
 
-.fade-in {
-  transform: translateY(30px);
-}
+@media (prefers-reduced-motion: reduce) {
+  .float-slow {
+    animation: none;
+  }
 
-.zoom-in {
-  transform: scale(0.96);
-}
-
-.slide-left {
-  transform: translateX(40px);
-}
-
-.slide-right {
-  transform: translateX(-40px);
-}
-
-.fade-in.visible,
-.zoom-in.visible,
-.slide-left.visible,
-.slide-right.visible {
-  opacity: 1;
-  transform: none;
+  .soft-btn:hover {
+    transform: none;
+  }
 }
 
 /* Links */
@@ -369,26 +453,6 @@ body {
   transform: translateY(-6.5px) rotate(-45deg);
 }
 
-.mobile-menu {
-  max-height: 0;
-  margin-top: 0;
-  overflow: hidden;
-  opacity: 0;
-  transform: translateY(-8px);
-  transition:
-    opacity 0.26s ease,
-    transform 0.26s ease,
-    max-height 0.35s ease,
-    margin-top 0.26s ease;
-}
-
-.mobile-menu.open {
-  max-height: 1200px;
-  margin-top: 18px;
-  opacity: 1;
-  transform: translateY(0);
-}
-
 .mobile-nav-link {
   display: block;
   padding: 0.95rem 1rem;
@@ -412,6 +476,8 @@ body {
   bottom: 18px;
   z-index: 100;
   width: min(960px, calc(100% - 24px));
+  max-height: calc(100dvh - 36px);
+  overflow: auto;
   opacity: 0;
   transform: translateX(-50%) translateY(20px);
   transition: opacity 0.25s ease, transform 0.25s ease;
@@ -473,7 +539,6 @@ body {
 }
 
 .cookie-btn--primary {
-  background: var(--brown-soft);
   color: white;
 }
 
@@ -1136,12 +1201,11 @@ body {
 }
 
 .calendly-green-btn {
-  /* background: #7a8072; */
-  background: var(--forest-soft);
-
+  background: var(--brown-deep);
+  color: white;
 }
 
 .calendly-green-btn:hover {
-  background: var(--forest);
+  background: #39484c;
   color: white;
 }

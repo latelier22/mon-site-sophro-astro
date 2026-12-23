@@ -40,14 +40,17 @@
       requestAnimationFrame(() => banner.classList.add("is-visible"));
     }
 
+    window.addEventListener("cookie-consent-updated", () => {
+      banner.classList.remove("is-visible");
+      setTimeout(() => {
+        banner.hidden = true;
+      }, 250);
+    });
+
     banner.querySelectorAll("[data-cookie-choice]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const value = btn.getAttribute("data-cookie-choice");
         localStorage.setItem(STORAGE_KEY, value || "refused");
-        banner.classList.remove("is-visible");
-        setTimeout(() => {
-          banner.hidden = true;
-        }, 250);
 
         window.dispatchEvent(
           new CustomEvent("cookie-consent-updated", {

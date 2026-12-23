@@ -12,6 +12,7 @@ const links = [
 const moreLinks = [
   { href: "/anxiete-stress-emotions", label: "Anxiété, stress et émotions" },
   { href: "/acouphenes-hyperacousie", label: "Acouphènes" },
+  { href: "/acouphenes-hyperacousie#parent-enfant", label: "Parent – Enfant" },
   { href: "/sophrologie-pour-qui", label: "La sophrologie est-elle faite pour moi ?" },
   { href: "/mon-approche", label: "Mon approche" },
   { href: "/temoignages", label: "Témoignages" },
@@ -20,455 +21,130 @@ const moreLinks = [
   { href: "/faq", label: "FAQ" },
 ];
 
-const calendlyUrl = "https://calendly.com/alexandracoirier-sophrologue/?hide_gdpr_banner=1&primary_color=9a6750&text_color=5e4a42&background_color=f8f2ef";
-
-const ctaDesktop =
-  "header-cta hidden sm:inline-flex h-12 min-w-[170px] items-center justify-center rounded-full bg-[var(--brown-soft)] px-6 text-sm font-semibold text-white hover:bg-[var(--brown-deep)]";
-
-const ctaMobile =
-  "header-cta sm:hidden inline-flex h-10 flex-1 items-center justify-center rounded-full bg-[var(--brown-soft)] px-3 text-[0.78rem] font-semibold text-white hover:bg-[var(--brown-deep)]";
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (href: string) => currentPath === href ? "page" : undefined;
 ---
 
-<header class="sticky top-0 z-50">
-  <div class="mx-auto max-w-7xl px-0">
-    <div class="header-panel relative overflow-visible rounded-[2.5rem] shadow-xl">
-      <div class="header-bg-mask absolute inset-0 overflow-hidden rounded-[2.5rem]">
-        <div class="header-bg"></div>
-      </div>
-
-      <div class="header-dark relative z-10 px-4 sm:px-6 py-4">
-        <div class="flex items-center justify-between gap-4">
-          <a href="/" class="flex min-w-0 items-center gap-3">
-            <img
-              src="/images/sophro/moi-pont-plage.webp"
-              alt="Alexandra Coirier"
-              width="56"
-              height="56"
-              class="header-portrait h-14 w-14 rounded-full object-cover ring-2 ring-white/70 shadow-lg"
-            />
-
-            <span class="min-w-0">
-              <span class="header-name block truncate text-lg sm:text-2xl font-semibold tracking-wide text-white">
-                Alexandra Coirier
-              </span>
-              <span class="header-job block text-xs sm:text-sm uppercase tracking-[0.28em] text-white/75">
-                Sophrologue
-              </span>
-            </span>
-          </a>
-
-          <nav class="hidden lg:flex items-center gap-5 text-sm">
-            {links.slice(0, 4).map((link) => (
-              <a href={link.href} class="header-dark-link">{link.label}</a>
-            ))}
-
-            <div class="relative group">
-              <button type="button" class="header-dark-link flex items-center gap-1">
-                En savoir plus <span>▾</span>
-              </button>
-
-              <div class="absolute right-0 top-full pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition z-[9999]">
-               <div class="header-more-panel w-[340px] rounded-[1.5rem] p-3 shadow-2xl border">
-  {moreLinks.map((link) => (
-    <a
-      href={link.href}
-      class="header-more-link block rounded-[1rem] px-4 py-3"
-    >
-      {link.label}
+<header class="site-header sticky top-0 z-50">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:px-6">
+    <a href="/" class="flex min-w-0 items-center gap-3">
+      <img src="/images/sophro/moi-pont-plage.webp" alt="" width="48" height="48"
+        class="hidden size-12 rounded-full object-cover ring-2 ring-white/70 min-[370px]:block" />
+      <span class="min-w-0">
+        <span class="block truncate font-semibold sm:text-xl">Alexandra Coirier</span>
+        <span class="block text-xs uppercase tracking-[0.18em]">Sophrologue</span>
+      </span>
     </a>
-  ))}
-</div>
-              </div>
-            </div>
 
-            {links.slice(4).map((link) => (
-              <a href={link.href} class="header-dark-link">{link.label}</a>
-            ))}
-          </nav>
-
-          <button
-            type="button"
-            class="lg:hidden flex h-11 w-11 items-center justify-center rounded-full bg-white/85 border border-white/40 text-[var(--brown-deep)] shadow-sm"
-            aria-label="Ouvrir le menu"
-            aria-controls="mobile-menu"
-            aria-expanded="false"
-            data-menu-toggle
-          >
-            <span class="text-3xl font-black leading-none">☰</span>
-          </button>
+    <nav aria-label="Navigation principale" class="hidden items-center gap-5 text-sm xl:flex">
+      {links.slice(0, 4).map(({ href, label }) => (
+        <a href={href} aria-current={isCurrent(href)}>{label}</a>
+      ))}
+      <details class="relative">
+        <summary>En savoir plus</summary>
+        <div class="menu-panel right-0 w-80">
+          {moreLinks.map(({ href, label }) => (
+            <a href={href} aria-current={isCurrent(href)}>{label}</a>
+          ))}
         </div>
+      </details>
+      <a href="/contact" aria-current={isCurrent("/contact")}>Contact</a>
+    </nav>
 
-        <div id="mobile-menu" class="mobile-menu lg:hidden" hidden>
-          <nav class="mt-5 flex flex-col gap-2">
-            {links.map((link) => (
-              <a href={link.href} class="mobile-dark-link">{link.label}</a>
-            ))}
-
-           <div class="mobile-more-panel mt-3 rounded-[1.5rem] p-3">
-  <p class="mobile-more-title px-3 pb-2 text-xs uppercase tracking-[0.2em]">
-    En savoir plus
-  </p>
-
-  {moreLinks.map((link) => (
-    <a href={link.href} class="mobile-more-link">{link.label}</a>
-  ))}
-</div>
-          </nav>
-        </div>
-      </div>
-
-<div class="header-light relative z-0">
-
-  <div class="header-light-buttons">
-
-    <CalendlyButton
-      label="Prendre rendez-vous"
-      className={ctaDesktop}
-      url={calendlyUrl}
-    />
-
-    <CalendlyButton
-      label="RDV"
-      className={ctaMobile}
-      url={calendlyUrl}
-    />
-
-    <a
-      href="/contact"
-      class={`${ctaDesktop} !bg-[var(--peach)] !text-[var(--brown-deep)] border border-[var(--brown-soft)]/25 hover:!bg-white`}
-    >
-      Me contacter
-    </a>
-
-    <a
-      href="/contact"
-      class={`${ctaMobile} !bg-white/90 !text-[var(--brown-deep)] border border-[var(--brown-soft)]/25 hover:!bg-white`}
-    >
-      Me contacter
-    </a>
-
-  </div>
-
-  <div class="header-mobile-image">
-    <img
-      src="/images/header-bg-new.webp"
-      alt="Alexandra Coirier"
-    />
-  </div>
-
-  <a href="#site-footer" class="header-scroll-link" aria-label="Aller en bas de page">
-    ↓
-  </a>
-
-</div>
+    <div class="ml-auto flex shrink-0 items-center gap-2 xl:ml-0">
+      <CalendlyButton label="Prendre rendez-vous" className="hidden sm:inline-flex px-5 py-3 text-sm" />
+      <CalendlyButton label="RDV" className="sm:hidden px-4 py-3 text-sm" />
+      <details class="xl:hidden">
+        <summary class="grid size-11 place-items-center rounded-full border border-white/60" aria-label="Menu de navigation">
+          <span aria-hidden="true" class="text-xl">☰</span>
+        </summary>
+        <nav class="menu-panel inset-x-3 sm:left-auto sm:w-96" aria-label="Navigation mobile">
+          {links.map(({ href, label }) => (
+            <a href={href} aria-current={isCurrent(href)}>{label}</a>
+          ))}
+          <p class="mt-2 border-t border-current/20 px-3 pt-4 pb-2 text-sm font-semibold">En savoir plus</p>
+          {moreLinks.map(({ href, label }) => (
+            <a href={href} aria-current={isCurrent(href)}>{label}</a>
+          ))}
+        </nav>
+      </details>
     </div>
   </div>
 </header>
 
-<script is:inline>
-  const setupHeaderMenu = () => {
-    const button = document.querySelector("[data-menu-toggle]");
-    const menu = document.getElementById("mobile-menu");
+{currentPath === "/" && (
+  <img src="/images/header-bg-new.webp" width="2172" height="815" alt=""
+    class="mx-auto max-h-48 w-full max-w-7xl rounded-b-[2rem] object-cover object-[center_80%]" />
+)}
 
-    if (!button || !menu) return;
-
-    button.addEventListener("click", () => {
-      const isOpen = button.getAttribute("aria-expanded") === "true";
-      button.setAttribute("aria-expanded", String(!isOpen));
-      button.classList.toggle("is-open", !isOpen);
-
-      if (isOpen) {
-        menu.classList.remove("open");
-        setTimeout(() => {
-          menu.hidden = true;
-        }, 260);
-      } else {
-        menu.hidden = false;
-        requestAnimationFrame(() => {
-          menu.classList.add("open");
-        });
+<script>
+  document.querySelectorAll<HTMLDetailsElement>(".site-header details").forEach((menu) => {
+    const summary = menu.querySelector("summary");
+    document.addEventListener("click", (event) => {
+      if (event.target instanceof Element && (!menu.contains(event.target) || event.target.closest("a"))) {
+        menu.open = false;
       }
     });
-  };
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", setupHeaderMenu);
-  } else {
-    setupHeaderMenu();
-  }
+    menu.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        summary?.focus();
+      }
+    });
+    menu.addEventListener("focusout", (event) => {
+      if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) {
+        menu.open = false;
+      }
+    });
+  });
 </script>
 
 <style>
-
-.header-mobile-image {
-  display: none;
-}
-
-.header-panel {
-  min-height: 200px;
-}
-
-.header-bg {
-  position: absolute;
-  inset: 0;
-  background-image: url("/images/header-bg-new.webp");
-  background-size: cover;
-  background-position: center 80%;
-  transform: scale(1.03);
-}
-
-.header-dark {
-  background: var(--header-dark-bg);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-}
-
-.header-light {
-  height: 200px;
-  background: var(--header-light-bg);
-}
-
-.header-dark-link {
-  color: var(--header-link-text);
-  transition: color 220ms ease, transform 220ms ease;
-  white-space: nowrap;
-}
-
-.header-dark-link:hover {
-  color: var(--header-link-hover);
-  transform: translateY(-1px);
-}
-
-.mobile-dark-link {
-  display: block;
-  border-radius: 1rem;
-  padding: 0.85rem 1rem;
-  color: var(--cream-94);
-  background: var(--cream-10);
-  border: 1px solid var(--cream-10);
-  transition: background 220ms ease, transform 220ms ease;
-}
-
-.mobile-dark-link:hover {
-  background: var(--cream-18);
-  color: var(--cream);
-  transform: translateX(3px);
-}
-
-.mobile-menu.open {
-  max-height: 1500px;
-}
-
-.header-scroll-link {
-  position: absolute;
-  left: 1.5rem;
-  bottom: 1.5rem;
-  width: 52px;
-  height: 52px;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  background: var(--brown-soft);
-  color: var(--cream);
-  font-size: 1.8rem;
-  font-weight: 700;
-  box-shadow: 0 12px 28px var(--brown-deep-18);
-  text-decoration: none;
-  transition: transform 220ms ease, background 220ms ease;
-}
-
-.header-scroll-link:hover {
-  transform: translateY(2px);
-  background: var(--brown-deep);
-}
-
-.header-light-buttons {
-  position: absolute;
-  right: 1.5rem;
-  bottom: 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.75rem;
-}
-
-.header-cta {
-  box-shadow: 0 10px 24px var(--brown-deep-12);
-  transition: transform 220ms ease, background 220ms ease;
-}
-
-.header-cta:hover {
-  transform: translateY(-1px);
-}
-
-.header-portrait {
-  border-color: var(--cream-72);
-}
-
-.header-more-panel {
-  background: var(--more-panel-bg);
-  border-color: var(--more-panel-border);
-}
-
-.header-more-link {
-  color: var(--more-link-text);
-  transition: background 220ms ease, transform 220ms ease, color 220ms ease;
-}
-
-.header-more-link:hover {
-  color: var(--more-link-hover-text);
-  background: var(--more-link-hover-bg);
-  transform: translateX(3px);
-}
-
-@media (max-width: 1023px) {
-  .header-panel {
-    min-height: auto;
+  .site-header {
+    background: var(--brown-deep);
+    color: white;
+    box-shadow: 0 4px 18px var(--brown-deep-12);
   }
 
-  .header-dark {
-    padding-top: 0.85rem;
-    padding-bottom: 0.85rem;
+  .site-header :global(.calendly-green-btn) {
+    background: var(--cream);
+    color: var(--brown-deep);
+    font-weight: 600;
   }
 
-  .header-light {
-    height: 100px;
+  summary {
+    cursor: pointer;
   }
 
-  .header-light-buttons {
-    left: 1rem;
-    right: 1rem;
-    bottom: 1rem;
-    justify-content: center;
-  }
-
-  .header-scroll-link {
-    display: none;
-  }
-}
-
-@media (max-width: 640px) {
-
-  .header-panel,
-  .header-bg-mask {
-    border-radius: 1.5rem;
-  }
-
-  .header-dark {
-    padding: 0.7rem 0.85rem;
-    background: var(--header-dark-bg-mobile);
-  }
-
-  .header-portrait {
-    width: 44px;
-    height: 44px;
-  }
-
-  .header-name {
-    font-size: 1rem;
-  }
-
-  .header-job {
-    font-size: 0.65rem;
-    letter-spacing: 0.18em;
-  }
-
-  /* IMPORTANT : on supprime l'ancien fond-image */
-  .header-bg {
-    background-image: none !important;
-    transform: none !important;
-  }
-
-  .header-bg-mask {
+  summary::-webkit-details-marker {
     display: none;
   }
 
-  /* Zone sous le menu */
-  .header-light {
-    height: auto !important;
-    min-height: 0 !important;
-    background: transparent !important;
-    display: flex;
-    flex-direction: column;
+  nav a:hover, nav a[aria-current], summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
   }
 
-  /* Boutons AU-DESSUS de l'image */
-  .header-light-buttons {
-    position: static !important;
-    inset: auto !important;
-
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.6rem;
-
-    padding: 0.8rem 0.75rem;
-
-    background: var(--header-light-bg-mobile);
-
-    order: 1;
+  .menu-panel {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    max-height: calc(100dvh - 6rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.75rem;
+    color: var(--brown-deep);
+    background: var(--cream);
+    border-radius: 1.25rem;
+    box-shadow: 0 12px 30px var(--brown-deep-18);
   }
 
-  /* Image EN-DESSOUS */
-  .header-mobile-image {
-    display: block !important;
-    position: relative;
-    width: 100%;
-    order: 2;
-
-    overflow: hidden;
-    border-radius: 0 0 1.5rem 1.5rem;
-  }
-
-  .header-mobile-image img {
+  .menu-panel a {
     display: block;
-
-    width: 100%;
-    height: auto !important;
-
-    object-fit: contain !important;
-    object-position: center top !important;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
   }
 
-  .header-scroll-link {
-    display: none !important;
+  .menu-panel a:hover, .menu-panel a:focus-visible {
+    background: white;
   }
-}
-
-.mobile-more-panel {
-  background: var(--more-panel-bg);
-  border: 1px solid var(--more-panel-border);
-}
-
-.mobile-more-title {
-  color: var(--brown-deep);
-}
-
-.mobile-more-link {
-  display: block;
-  border-radius: 1rem;
-  padding: 0.85rem 1rem;
-  color: var(--brown-deep);
-  background: var(--cream-30);
-  border: 1px solid var(--cream-34);
-  transition: background 220ms ease, transform 220ms ease, color 220ms ease;
-}
-
-.mobile-more-link:hover {
-  color: var(--brown-deep);
-  background: var(--cream-72);
-  transform: translateX(3px);
-}
-
-.header-mobile-image {
-  position: relative;
-}
-
-.header-mobile-image::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: var(--header-light-bg-mobile);
-}
 </style>

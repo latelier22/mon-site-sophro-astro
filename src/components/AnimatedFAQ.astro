@@ -76,13 +76,12 @@ const lastQuestions = questions.slice(4);
 
 @media (max-width: 1023px) {
   .photo-scroll {
-    min-height: 620px;
+    min-height: clamp(18rem, 55vw, 29rem);
   }
 }
 
 @media (max-width: 640px) {
   .photo-scroll {
-    min-height: 480px;
     border-radius: 1.5rem;
   }
 }
@@ -90,28 +89,16 @@ const lastQuestions = questions.slice(4);
 
 <section class="faq-animated section-bg-new rounded-none sm:rounded-[2.5rem] p-4 sm:p-6 md:p-10">
   <div class="mx-auto max-w-4xl">
-    <!-- 4 PREMIÈRES QUESTIONS -->
     <div class="faq-list">
-      {
-        firstQuestions.map((item, index) => (
-          <button
-            type="button"
-            class="faq-item"
-            data-faq-item
-            data-index={index}
-            style={`--delay:${index * 120}ms`}
-          >
-            <span class="faq-icon-wrap" aria-hidden="true">
-              ?
-            </span>
-
-            <span class="faq-content">
-              <span class="faq-question">{item.question}</span>
-              <span class="faq-answer">{item.answer}</span>
-            </span>
-          </button>
-        ))
-      }
+      {firstQuestions.map((item) => (
+        <details class="faq-item">
+          <summary>
+            <span class="faq-icon-wrap" aria-hidden="true">?</span>
+            <span class="faq-question">{item.question}</span>
+          </summary>
+          <p class="faq-answer">{item.answer}</p>
+        </details>
+      ))}
     </div>
 
     <!-- PHOTO + ENCADRÉ SUR 2 COLONNES -->
@@ -158,103 +145,27 @@ const lastQuestions = questions.slice(4);
     </div>
   </div>
 </section>
-   
 
-    <!-- 4 DERNIÈRES QUESTIONS -->
     <div class="faq-list mt-12">
-      {
-        lastQuestions.map((item, index) => {
-          const realIndex = index + firstQuestions.length;
-
-          return (
-            <button
-              type="button"
-              class="faq-item"
-              data-faq-item
-              data-index={realIndex}
-              style={`--delay:${realIndex * 120}ms`}
-            >
-              <span class="faq-icon-wrap" aria-hidden="true">
-                ?
-              </span>
-
-              <span class="faq-content">
-                <span class="faq-question">{item.question}</span>
-                <span class="faq-answer">{item.answer}</span>
-              </span>
-            </button>
-          );
-        })
-      }
+      {lastQuestions.map((item) => (
+        <details class="faq-item">
+          <summary>
+            <span class="faq-icon-wrap" aria-hidden="true">?</span>
+            <span class="faq-question">{item.question}</span>
+          </summary>
+          <p class="faq-answer">{item.answer}</p>
+        </details>
+      ))}
     </div>
   </div>
 </section>
-
-<script is:inline>
-  (() => {
-    const sections = document.querySelectorAll(".faq-animated");
-
-    sections.forEach((section) => {
-      const items = Array.from(
-        section.querySelectorAll("[data-faq-item]")
-      );
-
-      if (!items.length) return;
-
-      let activeIndex = 0;
-      let timer = null;
-
-      const setActive = (index) => {
-        activeIndex = index;
-
-        items.forEach((item, itemIndex) => {
-          item.classList.toggle("is-active", itemIndex === activeIndex);
-        });
-      };
-
-      const startAuto = () => {
-        window.clearInterval(timer);
-
-        timer = window.setInterval(() => {
-          activeIndex = (activeIndex + 1) % items.length;
-          setActive(activeIndex);
-        }, 4200);
-      };
-
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-
-            section.classList.add("is-visible");
-            setActive(0);
-            startAuto();
-            revealObserver.unobserve(section);
-          });
-        },
-        {
-          threshold: 0.15,
-        }
-      );
-
-      revealObserver.observe(section);
-
-      items.forEach((item, index) => {
-        item.addEventListener("click", () => {
-          setActive(index);
-          startAuto();
-        });
-      });
-    });
-  })();
-</script>
 
 <script is:inline>
 (() => {
 
   const image = document.querySelector(".photo-scroll-img");
 
-  if (!image) return;
+  if (!image || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const update = () => {
 
@@ -292,37 +203,35 @@ const lastQuestions = questions.slice(4);
   }
 
   .faq-item {
-    width: 100%;
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    padding: 18px;
-    border: 0;
     border-radius: 1.5rem;
     background: rgba(255, 255, 255, 0.68);
-    text-align: left;
+  }
+
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: inherit;
     cursor: pointer;
-    opacity: 0;
-    transform: translateY(24px);
-
-    transition:
-      opacity 700ms ease,
-      transform 700ms ease,
-      background 300ms ease,
-      box-shadow 300ms ease;
-
-    transition-delay: var(--delay);
   }
 
-  .faq-animated.is-visible .faq-item {
-    opacity: 1;
-    transform: translateY(0);
+  .faq-item summary::-webkit-details-marker {
+    display: none;
   }
 
-  .faq-item:hover,
-  .faq-item.is-active {
+  .faq-item summary::after {
+    content: "+";
+    margin-left: auto;
+    font-size: 1.4rem;
+  }
+
+  .faq-item[open] summary::after {
+    content: "−";
+  }
+
+  .faq-item[open], .faq-item:hover {
     background: rgba(255, 255, 255, 0.92);
-    box-shadow: 0 18px 45px rgba(94, 74, 66, 0.12);
   }
 
   .faq-icon-wrap {
@@ -353,57 +262,19 @@ const lastQuestions = questions.slice(4);
     background: rgba(231, 186, 166, 0.75);
   }
 
-  .faq-content {
-    min-width: 0;
-    flex: 1;
-  }
-
   .faq-question {
-    display: block;
     color: var(--brown-deep);
     font-size: 1.05rem;
     font-weight: 600;
   }
 
   .faq-answer {
-    display: block;
-    max-height: 0;
-    margin-top: 0;
-    overflow: hidden;
-    opacity: 0;
-    color: var(--text);
+    padding: 0 1.25rem 1.25rem;
     line-height: 1.7;
-
-    transition:
-      max-height 450ms ease,
-      opacity 350ms ease,
-      margin-top 350ms ease;
-  }
-
-  .faq-item:hover .faq-answer,
-  .faq-item.is-active .faq-answer {
-    max-height: 300px;
-    margin-top: 10px;
-    opacity: 1;
   }
 
   @media (max-width: 640px) {
-    .faq-item {
-      gap: 12px;
-      padding: 16px;
-    }
-
-    .faq-icon-wrap {
-      width: 46px;
-      height: 46px;
-      font-size: 1.4rem;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .faq-item,
-    .faq-answer {
-      transition: none;
-    }
+    .faq-item summary { gap: 0.75rem; }
+    .faq-icon-wrap { display: none; }
   }
 </style>

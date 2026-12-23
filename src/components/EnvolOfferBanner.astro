@@ -1,0 +1,76 @@
+---
+const { placement = "top" } = Astro.props;
+---
+
+<aside class:list={["envol-banner", { "envol-banner-bottom": placement === "bottom" }]} aria-label="Offre découverte Parcours Envol">
+  <div class="envol-banner-content">
+    <div>
+      <p class="envol-banner-title"><span aria-hidden="true">🌿</span> Offre découverte – Parcours Envol</p>
+      <p class="envol-banner-details">6 séances personnalisées sur 2 mois · <strong>300 € au lieu de 360 €</strong> · 60 € d’économie</p>
+      <p class="envol-banner-date">Jusqu’au 15 novembre 2026</p>
+    </div>
+    <a href="/accompagnement#offre-decouverte-envol">Découvrir l’offre</a>
+  </div>
+</aside>
+
+<style>
+  .envol-banner {
+    margin: 1.25rem auto 0;
+    padding: 0 1rem;
+    max-width: 80rem;
+  }
+  .envol-banner-bottom { margin-top: 3.5rem; }
+  .envol-banner-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--brown-soft);
+    border-radius: 1.5rem;
+    background: var(--cream);
+    color: var(--brown-deep);
+  }
+  .envol-banner-title { font-size: 1.15rem; font-weight: 700; }
+  .envol-banner-details { margin-top: .4rem; line-height: 1.6; }
+  .envol-banner-date { margin-top: .35rem; font-size: .875rem; }
+  a {
+    flex-shrink: 0;
+    padding: .8rem 1.3rem;
+    border-radius: 999px;
+    background: var(--brown-soft);
+    color: white;
+    font-weight: 600;
+    text-align: center;
+  }
+  a:hover { background: var(--brown-deep); }
+  a:focus-visible { outline: 2px solid var(--brown-deep); outline-offset: 4px; }
+  .envol-banner.is-animated .envol-banner-content { animation: envol-fade 16s ease-in-out infinite; animation-play-state: paused; }
+  .envol-banner.is-in-view .envol-banner-content { animation-play-state: running; }
+  .envol-banner:hover .envol-banner-content,
+  .envol-banner:focus-within .envol-banner-content { animation: none; opacity: 1; }
+  @keyframes envol-fade {
+    0% { opacity: 0; }
+    10%, 75% { opacity: 1; }
+    88%, 100% { opacity: 0; }
+  }
+  @media (max-width: 640px) {
+    .envol-banner-content { flex-direction: column; align-items: stretch; padding: 1.1rem; gap: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .envol-banner.is-animated .envol-banner-content { animation: none; }
+  }
+</style>
+
+<script>
+  const banners = document.querySelectorAll<HTMLElement>(".envol-banner");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle("is-in-view", entry.isIntersecting);
+    });
+  }, { threshold: 0.15 });
+  banners.forEach((banner) => {
+    banner.classList.add("is-animated");
+    observer.observe(banner);
+  });
+</script>

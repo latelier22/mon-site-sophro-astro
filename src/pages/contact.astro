@@ -9,6 +9,8 @@ import SquareFadeLogo from "../components/SquareFadeLogo.astro";
 
 const success = Astro.url.searchParams.get("success");
 const error = Astro.url.searchParams.get("error");
+
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 
 <BaseLayout
@@ -58,15 +60,7 @@ const error = Astro.url.searchParams.get("error");
               </div>
             </div>
 
-            <SquareFadeLogo
-              src="/images/sophro/moi-au-cabinet-de-sophrologie.webp"
-              logo="/images/sophro-hero.webp"
-              alt=""
-              ratio="1 / 1"
-              objectPosition="center"
-              animation="zoom-in"
-              duration="9s"
-            />
+            <img src="/images/sophro/moi-au-cabinet-de-sophrologie.webp" alt="" class="aspect-square w-full rounded-[2rem] object-cover" />
           </div>
           <div
             class="soft-card rounded-[1.5rem] md:rounded-[2.5rem] p-5 md:p-10 slide-right"
@@ -204,23 +198,31 @@ const error = Astro.url.searchParams.get("error");
 
             <div id="form-status" class="mt-6" hidden></div>
 
-            <form action="/contact.php" method="POST" class="mt-8 space-y-5">
-              <!-- Protection antispam : champ piège -->
-              <div
-                aria-hidden="true"
-                style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"
-              >
-                <label for="website">Site internet</label>
-                <input
-                  type="text"
-                  name="website"
-                  id="website"
-                  tabindex="-1"
-                  autocomplete="off"
-                />
-              </div>
+            <form id="formulaire" action="/contact.php" method="POST" class="mt-8 space-y-5">
+              <!-- ANTISPAM : champ piège -->
+<div
+  aria-hidden="true"
+  style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;"
+>
+  <label for="website">Site internet</label>
+  <input
+    type="text"
+    id="website"
+    name="website"
+    tabindex="-1"
+    autocomplete="off"
+  />
+</div>
 
-              <input type="hidden" name="form_started" id="form_started" />
+<!-- Heure d'ouverture du formulaire -->
+<input
+  type="hidden"
+  id="form_started"
+  name="form_started"
+  value=""
+/>
+
+              
               <div>
                 <label
                   class="mb-2 block text-sm font-medium text-[var(--brown-deep)]"
@@ -278,7 +280,13 @@ const error = Astro.url.searchParams.get("error");
                   placeholder="Expliquez brièvement votre besoin..."
                   required></textarea>
               </div>
-
+<div class="flex justify-center">
+  <div
+    class="cf-turnstile"
+    data-sitekey={turnstileSiteKey}
+    data-theme="light"
+  ></div>
+</div>
               <button
                 type="submit"
                 class="soft-btn w-full bg-[var(--brown-soft)] py-4 text-white font-medium hover:bg-[var(--brown-deep)]"
@@ -316,7 +324,13 @@ const error = Astro.url.searchParams.get("error");
   <Footer />
   <ConfirmSript />
   <ScrollReveal />
-  <script is:inline>
+ <script
+  src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+  async
+  defer
+></script>
+
+<script is:inline>
   const started = document.getElementById("form_started");
 
   if (started) {

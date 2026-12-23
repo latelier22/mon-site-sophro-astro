@@ -1,0 +1,18 @@
+---
+const rates = [
+  { period: "Septembre à décembre", price: 115 },
+  { period: "Janvier à mars", price: 95 },
+  { period: "Avril à juin", price: 95 },
+];
+---
+
+<dl class="mt-4 space-y-3">
+  {rates.map(({ period, price }) => (
+    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-2xl bg-white/70 p-4">
+      <dt>{period}</dt>
+      <dd class="whitespace-nowrap text-lg font-semibold tabular-nums text-[var(--brown-deep)]">
+        {price} €
+      </dd>
+    </div>
+  ))}
+</dl>

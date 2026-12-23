@@ -5,7 +5,6 @@ import Footer from "../components/Footer.astro";
 import ScrollReveal from "../components/ScrollReveal.astro";
 import VerticalImageCard from "../components/VerticalImageCard.astro";
 import CalendlyButton from "../components/CalendlyButton.astro";
-import SquareFadeLogo from "../components/SquareFadeLogo.astro";
 ---
 
 <BaseLayout
@@ -57,12 +56,7 @@ import SquareFadeLogo from "../components/SquareFadeLogo.astro";
           </div>
         </div>
 
-        <SquareFadeLogo
-          src="/images/logo-header.webp"
-          logo="/images/logo-header.webp"
-          alt=""
-          duration="8s"
-        />
+        <img src="/images/logo-header.webp" alt="" class="aspect-square w-full rounded-[2rem] object-contain" />
       </section>
 
       <section class="mt-8 section-bg-new rounded-none sm:rounded-[2.5rem] p-4 sm:p-6 md:p-10">

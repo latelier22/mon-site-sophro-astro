@@ -6,7 +6,6 @@ import ScrollReveal from "../components/ScrollReveal.astro";
 import CalendlyButton from "../components/CalendlyButton.astro";
 
 import VerticalImageCard from "../components/VerticalImageCard.astro";
-import SquareFadeLogo from "../components/SquareFadeLogo.astro";
 ---
 
 <BaseLayout
@@ -18,12 +17,7 @@ import SquareFadeLogo from "../components/SquareFadeLogo.astro";
   <main>
     <section class="mx-auto max-w-7xl px-0 sm:px-6 py-8 md:py-16">
       <section class="grid lg:grid-cols-[0.75fr_1.25fr] gap-6 md:gap-8 items-stretch">
-        <SquareFadeLogo
-          src="/images/sophro/moi-pont-2-plage.webp"
-          logo="/images/sophro-hero.webp"
-          alt=""
-          duration="8s"
-        />
+        <img src="/images/sophro/moi-pont-2-plage.webp" alt="" class="aspect-square w-full rounded-[2rem] object-cover" />
 
         <div class="soft-card rounded-[1.5rem] md:rounded-[2.5rem] p-5 md:p-10 slide-left flex flex-col justify-center">
           <p class="text-sm uppercase tracking-[0.25em] text-[var(--brown-soft)]">

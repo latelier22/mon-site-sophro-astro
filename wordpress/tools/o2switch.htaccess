@@ -1,0 +1,20 @@
+Options -Indexes
+
+<FilesMatch "^(wp-config\.php|\.env.*|.*\.(sql|sqlite|sqlite3|bak))$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^tools(?:/|$) - [F,L]
+RewriteRule ^wp-content/uploads/.*\.php$ - [F,L,NC]
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>

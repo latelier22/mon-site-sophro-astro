@@ -1,4 +1,5 @@
 ---
+import QuarterlyRates from "../components/QuarterlyRates.astro";
 import { envol, envolOfferEndLabel } from "../data/envol";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
@@ -315,45 +316,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
                 Règlement au trimestre
               </p>
 
-              <div class="mt-5 space-y-3">
-
-                <div class="flex items-center justify-between gap-4 rounded-[1rem] bg-white/70 p-4">
-
-                  <span class="text-[var(--text)]">
-                    Septembre à décembre
-                  </span>
-
-                  <strong class="text-xl text-[var(--brown-deep)]">
-                    115 €
-                  </strong>
-
-                </div>
-
-                <div class="flex items-center justify-between gap-4 rounded-[1rem] bg-white/70 p-4">
-
-                  <span class="text-[var(--text)]">
-                    Janvier à mars
-                  </span>
-
-                  <strong class="text-xl text-[var(--brown-deep)]">
-                    95 €
-                  </strong>
-
-                </div>
-
-                <div class="flex items-center justify-between gap-4 rounded-[1rem] bg-white/70 p-4">
-
-                  <span class="text-[var(--text)]">
-                    Avril à juin
-                  </span>
-
-                  <strong class="text-xl text-[var(--brown-deep)]">
-                    95 €
-                  </strong>
-
-                </div>
-
-              </div>
+              <QuarterlyRates />
 
             </div>
 
