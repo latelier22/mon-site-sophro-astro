@@ -8,7 +8,7 @@ La branche `refonte` contient un site statique Astro/Tailwind, un formulaire PHP
 
 | Demande | Statut | Intervention ou suite |
 | --- | --- | --- |
-| P1.01 Bandeau | FAIT | Photo limitée à l’accueil. Panneau de consentement opaque et compact, réglages accessibles en pied de page. À 375 × 812 px, le panneau passe de 320 à 155 px de haut. |
+| P1.01 Bandeau | FAIT | Photo limitée à l’accueil. Aucun bandeau à l’arrivée sur la branche stats. Réglages en pied de page. |
 | P1.02 Vouvoiement | PARTIEL | Aucun tutoiement éditorial relevé dans les pages Astro. Le message d’accueil externe de Calendly reste à corriger. |
 | P1.03 Accueil | FAIT | Titre, sous-titre et quatre paragraphes exacts. Le seul bouton « Comment je vous aide » mène à la page Anxiété du menu « En savoir plus ». |
 | P1.04 Mon approche | FAIT | Les trois mini-présentations et les deux liens demandés sont présents. |
@@ -35,7 +35,7 @@ Contrôles locaux sur la branche `refonte`, à partir de `30ef32c`. Compilation 
 
 Le [tableau de bord privé](stats/README.md) est prévu sur `stats.alexandracoirier-sophrologue.fr`. Il indique les visiteurs estimés, les visites, les pages vues et les clics, pour tout le site et par page. Il distingue les clics de découverte sur l’accueil et les clics vers le formulaire depuis Accompagnements, pour ENVOL et le bon cadeau. Ces clics ne confirment ni une réservation ni une vente.
 
-Le suivi est désactivé par défaut. Avant publication, valider le périmètre, finaliser les informations de confidentialité et configurer le sous-domaine. Un choix de consentement propre aux statistiques sera présenté aux visiteurs, indépendamment de Calendly.
+Sur la branche `stats`, la mesure d’audience est incluse par défaut dans la compilation de production. Elle démarre à la première page et respecte les oppositions enregistrées. Chaque page propose de désactiver la mesure. Calendly conserve son autorisation séparée. Le serveur doit aussi avoir été activé. Les conditions de mise en service sont détaillées dans [la notice](stats/README.md).
 
 La phase 2 avait été estimée à 5,5 à 11,5 h. Réévaluer cette fourchette après réception des éléments et prise en compte des tests effectués.
 

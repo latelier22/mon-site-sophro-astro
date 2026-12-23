@@ -6,6 +6,29 @@ const codes = Object.fromEntries(Object.entries(pages).map(([id, [path]]) => [pa
   (() => {
     const key = "ac_stats_counts_v1";
     const endpoint = "https://stats.alexandracoirier-sophrologue.fr/collect.php";
+    // Une prévisualisation ou une copie du site ne doit pas alimenter le tableau réel.
+    const siteHost = new URL(endpoint).hostname.replace(/^stats\./, "");
+    if (location.hostname !== siteHost && location.hostname !== "www." + siteHost) return;
+
+    const preference = "ac_stats_optout_v1";
+    const controls = document.querySelectorAll("[data-stats-toggle]");
+    const browserRefusal = navigator.globalPrivacyControl === true || navigator.doNotTrack === "1";
+    let optedOut = false;
+    let storageBlocked = false;
+    function allowsStats() {
+      if (browserRefusal || storageBlocked) return false;
+      try {
+        const saved = localStorage.getItem(preference);
+        if (saved !== null) return saved === "0";
+        // Respecter les refus, y compris « Calendly seul », des deux anciens bandeaux.
+        const previous = localStorage.getItem("ac_cookie_choice_stats_v1") ?? localStorage.getItem("ac_cookie_choice");
+        return previous === null || previous === "stats" || previous === "accepted";
+      } catch {
+        storageBlocked = true;
+        return false;
+      }
+    }
+
     const pageCode = path => codes[path.replace(/\/$/, "") || "/"];
     const page = pageCode(location.pathname);
     if (!page) return;
@@ -29,7 +52,7 @@ const codes = Object.fromEntries(Object.entries(pages).map(([id, [path]]) => [pa
 
     // Les listes restent dans ce navigateur. Aucun identifiant ne sort de la page.
     function recordView() {
-      if (viewed || document.visibilityState !== "visible" || !window.siteConsent.allowsStats()) return;
+      if (viewed || document.visibilityState !== "visible" || optedOut) return;
       viewed = true;
       const day = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Paris" }).format(new Date());
       const now = Date.now();
@@ -56,18 +79,38 @@ const codes = Object.fromEntries(Object.entries(pages).map(([id, [path]]) => [pa
       } catch {
         // Si le stockage est bloqué, ne pas inventer un nouveau visiteur à chaque page.
         viewed = false;
+        storageBlocked = true;
+        sync();
       }
     }
 
     function sync() {
-      if (window.siteConsent.allowsStats()) return recordView();
+      optedOut = !allowsStats();
+      for (const control of controls) {
+        control.hidden = false;
+        control.disabled = browserRefusal || storageBlocked;
+        control.textContent = control.disabled ? "Statistiques désactivées par votre navigateur"
+          : optedOut ? "Réactiver les statistiques" : "Désactiver les statistiques";
+      }
+      if (!optedOut) return recordView();
       viewed = false;
       try { localStorage.removeItem(key); } catch {}
     }
-    window.addEventListener("cookie-consent-updated", sync);
-    window.addEventListener("storage", event => { if (event.key !== key) sync(); });
+
+    for (const control of controls) {
+      control.addEventListener("click", () => {
+        try {
+          localStorage.setItem(preference, optedOut ? "0" : "1");
+        } catch { storageBlocked = true; }
+        sync();
+      });
+    }
+    window.addEventListener("storage", event => {
+      if (event.key === null || event.key === preference || event.key === "ac_cookie_choice_stats_v1"
+          || event.key === "ac_cookie_choice") sync();
+    });
     window.addEventListener("pageshow", event => { if (event.persisted) viewed = false; sync(); });
-    document.addEventListener("visibilitychange", recordView);
+    document.addEventListener("visibilitychange", sync);
     sync();
 
     function actionFor(link) {
@@ -87,7 +130,7 @@ const codes = Object.fromEntries(Object.entries(pages).map(([id, [path]]) => [pa
     }
 
     document.addEventListener("click", event => {
-      if (!viewed || !window.siteConsent.allowsStats()) return;
+      if (!viewed || optedOut || !allowsStats()) return;
       const link = event.target.closest?.("a[href], [data-calendly-trigger], #formulaire button[type=submit]");
       if (!link) return;
       const action = actionFor(link);

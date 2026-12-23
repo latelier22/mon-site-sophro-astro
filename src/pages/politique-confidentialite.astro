@@ -1,4 +1,5 @@
 ---
+import { statsEnabled } from "../data/stats";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -25,10 +26,10 @@ import Footer from "../components/Footer.astro";
           Le responsable du traitement est :
         </p>
         <p>
-          <strong>[Nom / activité]</strong><br />
-          Adresse : [adresse postale]<br />
-          Email : [email]<br />
-          Téléphone : [téléphone]
+          <strong>Alexandra Coirier, sophrologue</strong><br />
+          Cabinet au 26 rue du Dr Robin, 22600 Loudéac<br />
+          contact@alexandracoirier-sophrologue.fr<br />
+          07 81 52 85 17
         </p>
       </section>
 
@@ -40,12 +41,18 @@ import Footer from "../components/Footer.astro";
           <li>adresse e-mail ;</li>
           <li>numéro de téléphone ;</li>
           <li>contenu du message envoyé via le formulaire de contact ;</li>
-          {import.meta.env.PUBLIC_SITE_STATS === "true" && (
-            <li>avec votre accord, fréquentation des pages, clics, catégorie de provenance et taille d’écran. <a class="underline" href="/politique-cookies#mesure">Voir le fonctionnement des statistiques et les durées de conservation</a> ;</li>
-          )}
           <li>données techniques de connexion, le cas échéant.</li>
         </ul>
       </section>
+
+      {statsEnabled && (
+        <section class="mt-10 space-y-4 text-[var(--text)] leading-relaxed">
+          <h2 class="text-2xl font-semibold text-[var(--brown-deep)]">Statistiques du site</h2>
+          <p>Pour améliorer la navigation, ce site compte par défaut les visites, les pages consultées et les clics. Les résultats incluent la catégorie de provenance et la taille d’écran. Les statistiques restent séparées du formulaire et des rendez-vous.</p>
+          <p>Vous pouvez désactiver la mesure à tout moment. <a class="underline" href="/politique-cookies#mesure">Consulter le détail des statistiques et les durées de conservation</a>.</p>
+          <button type="button" class="cookie-btn" data-stats-toggle hidden></button>
+        </section>
+      )}
 
       <section class="mt-10 space-y-4 text-[var(--text)] leading-relaxed">
         <h2 class="text-2xl font-semibold text-[var(--brown-deep)]">Finalités du traitement</h2>
@@ -73,7 +80,7 @@ import Footer from "../components/Footer.astro";
       <section class="mt-10 space-y-4 text-[var(--text)] leading-relaxed">
         <h2 class="text-2xl font-semibold text-[var(--brown-deep)]">Destinataires des données</h2>
         <p>
-          Les données sont destinées uniquement à <strong>[Nom / activité]</strong> et, si nécessaire,
+          Les données sont destinées uniquement à <strong>Alexandra Coirier, sophrologue</strong> et, si nécessaire,
           à ses prestataires techniques intervenant dans le fonctionnement du site ou la gestion
           des rendez-vous.
         </p>
@@ -103,8 +110,8 @@ import Footer from "../components/Footer.astro";
           et, dans certains cas, de portabilité de vos données.
         </p>
         <p>
-          Vous pouvez exercer vos droits en écrivant à :
-          <strong>[email]</strong>
+          Vous pouvez exercer vos droits en écrivant à
+          <strong>contact@alexandracoirier-sophrologue.fr</strong>
         </p>
         <p>
           Vous disposez également du droit d’introduire une réclamation auprès de la CNIL.

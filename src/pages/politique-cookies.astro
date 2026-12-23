@@ -1,4 +1,5 @@
 ---
+import { statsEnabled } from "../data/stats";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -30,7 +31,7 @@ import Footer from "../components/Footer.astro";
         <p>Le site peut utiliser les catégories suivantes :</p>
         <ul class="list-disc pl-6 space-y-2">
           <li><strong>Cookies strictement nécessaires</strong> au fonctionnement du site ;</li>
-          <li><strong>Cookies de mesure d’audience</strong>, si un outil statistique est activé ;</li>
+          {statsEnabled && <li><strong>Statistiques du site</strong> activées par défaut, <a class="underline" href="#mesure">désactivables à tout moment</a>.</li>}
           <li><strong>Cookies liés à des services tiers</strong>, notamment si un module de prise de rendez-vous Calendly est affiché.</li>
         </ul>
       </section>
@@ -45,12 +46,13 @@ import Footer from "../components/Footer.astro";
         </p>
       </section>
 
-      {import.meta.env.PUBLIC_SITE_STATS === "true" && (
+      {statsEnabled && (
         <section id="mesure" class="mt-10 space-y-4 text-[var(--text)] leading-relaxed">
           <h2 class="text-2xl font-semibold text-[var(--brown-deep)]">Statistiques du site</h2>
-          <p>Avec votre accord, ce site compte les visites, les pages vues et les clics sur les liens et boutons. Il distingue la taille de l’écran et les grandes catégories de provenance des visites.</p>
-          <p>Le navigateur mémorise les pages déjà comptées pour la visite, le jour et le mois. Lors de votre prochaine consultation, les listes périmées sont remplacées. Aucun identifiant de visiteur ni contenu de formulaire n’est envoyé au tableau de bord.</p>
-          <p>Les compteurs sont regroupés par jour pendant le mois en cours et les douze précédents. Vous pouvez retirer votre accord et effacer ces listes avec « Gérer mes cookies » en bas de page.</p>
+          <p>Pour améliorer la navigation, ce site compte par défaut les visiteurs, les visites, les pages vues et les clics sur les liens et boutons. Il distingue trois tailles d’écran et quatre grandes catégories de provenance. Ces chiffres sont réservés à Alexandra Coirier, sans suivi publicitaire ni rapprochement avec les demandes de rendez-vous.</p>
+          <p>Le stockage local du navigateur mémorise la dernière activité et les codes des pages déjà comptées pour la visite, le jour et le mois. Lors de votre prochaine consultation, les listes périmées sont remplacées. Aucun identifiant de visiteur ni contenu de formulaire n’est envoyé au tableau de bord.</p>
+          <p>Les compteurs sont regroupés par jour pendant le mois en cours et les douze précédents. Vous pouvez désactiver la mesure en bas de chaque page ou ici. Cela efface les listes du navigateur et mémorise votre choix sur cet appareil jusqu’à sa modification ou à la suppression des données du site.</p>
+          <button type="button" class="cookie-btn" data-stats-toggle hidden></button>
         </section>
       )}
 
@@ -61,8 +63,7 @@ import Footer from "../components/Footer.astro";
           peut entraîner le dépôt de cookies par Calendly.
         </p>
         <p>
-          Pour cette raison, le module de prise de rendez-vous ne devrait être chargé
-          qu’après acceptation des cookies ou services externes.
+          Le module est chargé uniquement à votre demande et avec votre accord.
         </p>
       </section>
 
@@ -78,8 +79,8 @@ import Footer from "../components/Footer.astro";
         <h2 class="text-2xl font-semibold text-[var(--brown-deep)]">Gérer les cookies</h2>
         <p>
           Vous pouvez configurer votre navigateur pour bloquer ou supprimer les cookies.
-          Vous pouvez également modifier votre choix à tout moment avec le bouton
-          « Gérer mes cookies » en bas de page.
+          Vous pouvez également modifier votre choix concernant le module de rendez-vous avec le bouton
+          « Gérer Calendly » en bas de page.
         </p>
       </section>
     </div>

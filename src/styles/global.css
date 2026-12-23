@@ -504,7 +504,7 @@ body { padding-bottom: var(--cookie-space, 0px); }
 
 .cookie-banner__actions {
   display: grid;
-  grid-template-columns: 0.85fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 0.375rem;
 }
 
@@ -527,8 +527,8 @@ body { padding-bottom: var(--cookie-space, 0px); }
   outline-color: var(--brown-deep);
 }
 
-#manage-cookies[hidden] { display: none; }
-#manage-cookies { justify-self: start; }
+[data-stats-toggle][hidden], #manage-cookies[hidden] { display: none; }
+[data-stats-toggle], #manage-cookies { justify-self: start; }
 
 /* Slider */
 .sophro-slider {
@@ -1104,11 +1104,7 @@ body { padding-bottom: var(--cookie-space, 0px); }
     padding: 1.25rem;
   }
 
-  #cookie-options:not([hidden]) + .cookie-banner__actions {
-    grid-column: 1 / -1;
-    justify-content: end;
-  }
-  .cookie-banner__actions { grid-template-columns: repeat(3, auto); }
+  .cookie-banner__actions { grid-template-columns: repeat(2, auto); }
   .cookie-btn { padding-inline: 0.875rem; border-radius: 2rem; }
 }
 

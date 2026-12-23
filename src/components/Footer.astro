@@ -1,4 +1,5 @@
 ---
+import { statsEnabled } from "../data/stats";
 import { Image } from "astro:assets";
 import portrait from "../../public/images/sophro/moi-pont-plage.webp";
 import CalendlyButton from "./CalendlyButton.astro";
@@ -108,7 +109,8 @@ import CalendlyButton from "./CalendlyButton.astro";
                 <a href="/mentions-legales" class="footer-link">Mentions légales</a>
                 <a href="/politique-confidentialite" class="footer-link">Confidentialité</a>
                 <a href="/politique-cookies" class="footer-link">Politique de cookies</a>
-                <button id="manage-cookies" type="button" class="footer-link" aria-controls="cookie-banner" hidden>Gérer mes cookies</button>
+                <button id="manage-cookies" type="button" class="footer-link" aria-controls="cookie-banner" hidden>Gérer Calendly</button>
+                {statsEnabled && <button type="button" class="footer-link" data-stats-toggle hidden></button>}
               </nav>
             </div>
           </div>
