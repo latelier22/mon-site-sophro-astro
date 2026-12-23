@@ -1,0 +1,48 @@
+<main class="wrap">
+  <div class="titlebar">
+    <div><div class="kicker">Statistiques du site</div><h1>Vue d’ensemble</h1></div>
+    <div class="controls">
+      <button id="today">Aujourd’hui</button>
+      <div class="month"><button id="prev" aria-label="Mois précédent">‹</button><select id="month" aria-label="Choisir le mois"></select><button id="next" aria-label="Mois suivant">›</button></div>
+      <button id="csv" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="17" height="17" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>CSV</button>
+    </div>
+  </div>
+  <p id="notice" role="status">Chargement des statistiques…</p>
+  <div id="report" hidden>
+    <div class="caption"><span id="period" aria-live="polite"></span><button class="text-btn" id="refresh">Actualiser</button></div>
+    <div class="cards" id="cards" aria-label="Indicateurs"></div>
+    <div class="grid">
+      <section>
+        <div class="section-head"><h2 id="chart-title"></h2><button class="text-btn" id="reset-day" hidden>Mois entier</button></div>
+        <div class="legend"><span>Mois sélectionné</span><span>Mois précédent</span></div>
+        <div class="plot"><div id="axis" aria-hidden="true"></div><div id="chart"></div></div>
+        <p id="reading" class="muted"></p>
+      </section>
+      <section>
+        <h2>Origine des visites</h2>
+        <div id="sources"></div>
+        <div class="section-head devices"><h3>Taille de l’écran</h3></div>
+        <div id="screens"></div>
+      </section>
+    </div>
+    <div class="grid lower">
+      <section>
+        <div class="section-head"><h2>Pages consultées</h2><select id="sort" aria-label="Trier les pages"><option value="visitors">Visiteurs</option><option value="visits">Visites</option><option value="views">Pages vues</option><option value="clicks">Clics</option></select></div>
+        <p class="muted">Sélectionnez une page pour voir ses clics.</p>
+        <table><thead><tr><th>Page</th><th>Visiteurs</th><th>Visites</th><th>Vues</th><th>Clics</th></tr></thead><tbody id="pages"></tbody></table>
+      </section>
+      <section id="details">
+        <h2>Détail des clics</h2>
+        <select id="filter" aria-label="Filtrer les clics par page"></select>
+        <div id="actions"></div>
+        <p class="muted">Un clic indique une intention. Une réservation, une commande ou un envoi ne sont pas confirmés par ce chiffre.</p>
+      </section>
+    </div>
+    <details class="help"><summary>Comment lire ces chiffres ?</summary>
+      <p>Seuls les visiteurs ayant accepté les statistiques et autorisé le stockage dans leur navigateur sont comptés. Un navigateur est compté une fois par jour ou par mois, selon la période sélectionnée. Deux appareils peuvent donc représenter deux visiteurs.</p>
+      <p>Une visite peut inclure plusieurs pages. Après 30 minutes sans activité mesurée, une nouvelle page consultée démarre une autre visite. Une page rechargée ajoute une vue. Un même visiteur peut apparaître sur plusieurs pages. Le total du site le compte une seule fois sur la période.</p>
+      <p>Le graphique montre les résultats de chaque journée, à l’heure de Paris. Les visites sont rattachées au jour où elles démarrent. Les comparaisons portent sur les chiffres enregistrés. Une période avec une collecte partielle peut fausser les écarts. Les clics comprennent les boutons de contact, les offres et les liens de navigation.</p>
+      <p>La provenance et la taille de l’écran sont relevées au début d’une visite. « Direct ou inconnu » inclut les liens dont la provenance n’a pas été transmise. Les écrans sont regroupés par largeur, moins de 640 pixels, de 640 à 1 023 pixels, puis 1 024 pixels et plus.</p>
+    </details>
+  </div>
+</main>

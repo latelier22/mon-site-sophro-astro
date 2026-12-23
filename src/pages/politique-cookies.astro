@@ -45,6 +45,15 @@ import Footer from "../components/Footer.astro";
         </p>
       </section>
 
+      {import.meta.env.PUBLIC_SITE_STATS === "true" && (
+        <section id="mesure" class="mt-10 space-y-4 text-[var(--text)] leading-relaxed">
+          <h2 class="text-2xl font-semibold text-[var(--brown-deep)]">Statistiques du site</h2>
+          <p>Avec votre accord, ce site compte les visites, les pages vues et les clics sur les liens et boutons. Il distingue la taille de l’écran et les grandes catégories de provenance des visites.</p>
+          <p>Le navigateur mémorise les pages déjà comptées pour la visite, le jour et le mois. Lors de votre prochaine consultation, les listes périmées sont remplacées. Aucun identifiant de visiteur ni contenu de formulaire n’est envoyé au tableau de bord.</p>
+          <p>Les compteurs sont regroupés par jour pendant le mois en cours et les douze précédents. Vous pouvez retirer votre accord et effacer ces listes avec « Gérer mes cookies » en bas de page.</p>
+        </section>
+      )}
+
       <section class="mt-10 space-y-4 text-[var(--text)] leading-relaxed">
         <h2 class="text-2xl font-semibold text-[var(--brown-deep)]">Calendly</h2>
         <p>

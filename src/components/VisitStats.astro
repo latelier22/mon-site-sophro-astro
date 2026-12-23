@@ -1,0 +1,104 @@
+---
+import pages from "../../stats/pages.json";
+const codes = Object.fromEntries(Object.entries(pages).map(([id, [path]]) => [path, id]));
+---
+<script define:vars={{codes}}>
+  (() => {
+    const key = "ac_stats_counts_v1";
+    const endpoint = "https://stats.alexandracoirier-sophrologue.fr/collect.php";
+    const pageCode = path => codes[path.replace(/\/$/, "") || "/"];
+    const page = pageCode(location.pathname);
+    if (!page) return;
+    let viewed = false;
+
+    function send(event) {
+      fetch(endpoint, {
+        method: "POST", credentials: "omit", referrerPolicy: "no-referrer",
+        keepalive: true, body: JSON.stringify({page, ...event})
+      }).catch(() => {});
+    }
+
+    function source() {
+      if (!document.referrer) return "direct";
+      const host = new URL(document.referrer).hostname;
+      if (host === location.hostname) return "direct";
+      if (/(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|ecosia\.org|yahoo\.com)$/.test(host)) return "search";
+      if (/(^|\.)(facebook\.com|instagram\.com|linkedin\.com|t\.co|pinterest\.[a-z.]+)$/.test(host)) return "social";
+      return "other";
+    }
+
+    // Les listes restent dans ce navigateur. Aucun identifiant ne sort de la page.
+    function recordView() {
+      if (viewed || document.visibilityState !== "visible" || !window.siteConsent.allowsStats()) return;
+      viewed = true;
+      const day = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Paris" }).format(new Date());
+      const now = Date.now();
+      try {
+        const previous = JSON.parse(localStorage.getItem(key) || "{}");
+        const today = previous.day === day ? previous.today : [];
+        const month = previous.day?.slice(0,7) === day.slice(0,7) ? previous.month : [];
+        const visit = now - previous.last < 1800000 ? previous.visit : [];
+        // 1 = première vue du jour, 2 = première du mois, 4 = première de la visite.
+        const flags = id => (today.includes(id) ? 0 : 1) + (month.includes(id) ? 0 : 2) + (visit.includes(id) ? 0 : 4);
+        const site = flags("*");
+        const local = flags(page);
+        for (const list of [today,month,visit]) {
+          if (!list.includes("*")) list.push("*");
+          if (!list.includes(page)) list.push(page);
+        }
+        localStorage.setItem(key, JSON.stringify({day, today, month, visit, last: now}));
+        const event = {action:"view", site, local};
+        if (site & 4) {
+          event.source = source();
+          event.screen = innerWidth < 640 ? "small" : innerWidth < 1024 ? "medium" : "large";
+        }
+        send(event);
+      } catch {
+        // Si le stockage est bloqué, ne pas inventer un nouveau visiteur à chaque page.
+        viewed = false;
+      }
+    }
+
+    function sync() {
+      if (window.siteConsent.allowsStats()) return recordView();
+      viewed = false;
+      try { localStorage.removeItem(key); } catch {}
+    }
+    window.addEventListener("cookie-consent-updated", sync);
+    window.addEventListener("storage", event => { if (event.key !== key) sync(); });
+    window.addEventListener("pageshow", event => { if (event.persisted) viewed = false; sync(); });
+    document.addEventListener("visibilitychange", recordView);
+    sync();
+
+    function actionFor(link) {
+      if (link.dataset.offer === "envol") return page === "p01" ? "envol" : "contact-envol";
+      if (link.dataset.offer === "bon-cadeau") return page === "p01" ? "cadeau" : "commande";
+      if (link.hasAttribute("data-calendly-trigger")) return "rdv";
+      if (link.type === "submit") return "form";
+      if (link.protocol === "tel:") return "tel";
+      if (link.protocol === "mailto:") return "mail";
+      if (link.hostname === "calendly.com") return "rdv";
+      if (link.hostname === "www.instagram.com") return "instagram";
+      if (link.hostname === "www.facebook.com") return "facebook";
+      if (link.origin !== location.origin) return;
+      if (link.hash === "#parent-enfant") return "parent";
+      const target = pageCode(link.pathname);
+      if (target && target !== page) return "nav:" + target;
+    }
+
+    document.addEventListener("click", event => {
+      if (!viewed || !window.siteConsent.allowsStats()) return;
+      const link = event.target.closest?.("a[href], [data-calendly-trigger], #formulaire button[type=submit]");
+      if (!link) return;
+      const action = actionFor(link);
+      if (action) send({action});
+      try {
+        const state = JSON.parse(localStorage.getItem(key));
+        if (state && Date.now() - state.last < 1800000) {
+          state.last = Date.now();
+          localStorage.setItem(key,JSON.stringify(state));
+        }
+      } catch {}
+    }, {capture:true});
+  })();
+</script>

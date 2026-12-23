@@ -2,3 +2,5 @@ node_modules/
 dist/
 .env
 .env.*
+/stats/private/
+/stats-o2switch.zip

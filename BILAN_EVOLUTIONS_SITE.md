@@ -16,7 +16,7 @@ La branche `refonte` contient un site statique Astro/Tailwind, un formulaire PHP
 | P1.06 Identité visuelle | À VALIDER | Aucun logo surgissant observé. Pastille de certification retirée. Confirmer l’effet visuel visé. |
 | P2.07 ENVOL | FAIT | Tarif individuel de 300 € au lieu de 360 € jusqu’au 31 janvier 2027 inclus. Duo à 420 €. Bascule à la compilation préparée et désactivée. |
 | P2.08 Bon cadeau | PARTIEL | Boutons, validité de six mois après achat et message prérempli modifiable. Confirmer le canal et vérifier la réception réelle. Visuels Canva facultatifs. |
-| P2.09 Statistiques | À VALIDER | Proposition ci-dessous. Liens identifiés dans le HTML, sans collecte ni traceur ajouté. |
+| P2.09 Statistiques | TESTÉ EN LOCAL | Tableau de bord privé pour les visites et les clics. Mise en ligne et activation en attente. |
 | P3.10 Avis Google | BLOQUÉ | Attente des textes originaux, des autorisations et des noms publics approuvés. Le lien fourni ouvre une recherche Google. Confirmer l’accès direct aux avis. |
 | P4.11 Logo provisoire | BLOQUÉ | Attente du fichier approuvé et de l’identification de la petite image à remplacer. |
 | P4.12 Performance | PARTIEL | Navigation contrôlée à 375, 768 et 1 440 px. Images optimisées et contrôlées localement. Vérifier la version publiée sur téléphone réel et revoir la palette de la page Charte graphique. |
@@ -31,19 +31,11 @@ Contrôles locaux sur la branche `refonte`, à partir de `30ef32c`. Compilation 
 - **ENVOL** — `src/data/envol.ts`, `accompagnement.astro`, `tarifs.astro` et l’ancien composant non affiché `EnvolOfferBanner.astro`. Test de compilations simulées le 31 janvier 2027 à 23 h 59 min 59 s et le 1er février à 0 h, heure de Paris. Avec l’option active, le tarif individuel repasse à 360 €, le duo reste à 420 € et la mention promotionnelle disparaît aussi de la description. Sans option, l’offre persiste après l’échéance. Après accord, définir `PUBLIC_ENVOL_AUTO_EXPIRY=true` dans l’environnement de compilation et conserver cette valeur lors des compilations suivantes. Il faut recompiler et republier le site statique à l’échéance. Aucune tâche programmée. Sans validation de cette option, prévoir une actualisation manuelle.
 - **Retour arrière** — Les changements locaux sont consultables avec `git diff 30ef32c`. Avant restauration, sauvegarder les travaux en cours et sélectionner uniquement les modifications de cette intervention. Après publication, revenir si besoin à la précédente version de l’hébergement.
 
-## Proposition pour le suivi des clics
+## Statistiques du site et suivi des clics
 
-Les deux liens de l’accueil (`index.astro`) et les deux liens vers le formulaire (`accompagnement.astro`) portent des attributs HTML `data-offer`. Ils ne déclenchent aucune mesure.
+Le [tableau de bord privé](stats/README.md) est prévu sur `stats.alexandracoirier-sophrologue.fr`. Il indique les visiteurs estimés, les visites, les pages vues et les clics, pour tout le site et par page. Il distingue les clics de découverte sur l’accueil et les clics vers le formulaire depuis Accompagnements, pour ENVOL et le bon cadeau. Ces clics ne confirment ni une réservation ni une vente.
 
-| Valeur | Événement proposé | Emplacements à distinguer |
-| --- | --- | --- |
-| `envol` | `click_parcours_envol` | Découverte depuis l’accueil et contact depuis Accompagnements |
-| `bon-cadeau` | `click_bon_cadeau` | Découverte depuis l’accueil et commande depuis Accompagnements |
-
-1. Vérifier les statistiques disponibles chez l’hébergeur, les accès et le mode de consentement. Prévoir 1 à 2 h de cadrage.
-2. Si un outil compatible est déjà autorisé, prévoir 2 à 4 h supplémentaires pour l’intégration des deux événements, les tests et la fiche de lecture. Estimation indicative de 3 à 6 h au total sous cette hypothèse. Nouveau service, hébergement, licence et devis éventuel à valider séparément.
-3. Avant activation, faire approuver le périmètre et adapter les préférences. Ne pas traiter les anciens choix Calendly comme un accord de mesure d’audience. Ne transmettre ni URL complète, ni paramètres de requête, ni données du formulaire. Vérifier une seule émission par activation autorisée au clavier et au pointeur, aucune après refus.
-4. Livrer un rapport par événement et emplacement avec l’accès exact dans l’outil retenu. Les clics de découverte et de contact représentent des étapes différentes. Aucun ne confirme une réservation ni une vente.
+Le suivi est désactivé par défaut. Avant publication, valider le périmètre, finaliser les informations de confidentialité et configurer le sous-domaine. Un choix de consentement propre aux statistiques sera présenté aux visiteurs, indépendamment de Calendly.
 
 La phase 2 avait été estimée à 5,5 à 11,5 h. Réévaluer cette fourchette après réception des éléments et prise en compte des tests effectués.
 

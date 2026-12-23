@@ -1104,6 +1104,10 @@ body { padding-bottom: var(--cookie-space, 0px); }
     padding: 1.25rem;
   }
 
+  #cookie-options:not([hidden]) + .cookie-banner__actions {
+    grid-column: 1 / -1;
+    justify-content: end;
+  }
   .cookie-banner__actions { grid-template-columns: repeat(3, auto); }
   .cookie-btn { padding-inline: 0.875rem; border-radius: 2rem; }
 }

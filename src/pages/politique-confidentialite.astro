@@ -40,6 +40,9 @@ import Footer from "../components/Footer.astro";
           <li>adresse e-mail ;</li>
           <li>numéro de téléphone ;</li>
           <li>contenu du message envoyé via le formulaire de contact ;</li>
+          {import.meta.env.PUBLIC_SITE_STATS === "true" && (
+            <li>avec votre accord, fréquentation des pages, clics, catégorie de provenance et taille d’écran. <a class="underline" href="/politique-cookies#mesure">Voir le fonctionnement des statistiques et les durées de conservation</a> ;</li>
+          )}
           <li>données techniques de connexion, le cas échéant.</li>
         </ul>
       </section>

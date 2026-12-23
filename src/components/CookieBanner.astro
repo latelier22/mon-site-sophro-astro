@@ -1,12 +1,26 @@
-<aside id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
+---
+const stats = import.meta.env.PUBLIC_SITE_STATS === "true";
+---
+<aside id="cookie-banner" data-stats={stats ? "on" : undefined} class="cookie-banner" aria-labelledby="cookie-title" hidden>
   <div class="cookie-banner__inner">
     <div>
       <p id="cookie-title">Vos préférences de cookies</p>
-      <p>Pour prendre rendez-vous ici, autorisez le service externe Calendly.</p>
+      {stats ? (
+        <p>Choisissez si vous autorisez Calendly pour les rendez-vous et les statistiques de fréquentation et de clics. <a class="underline" href="/politique-cookies#mesure">En savoir plus</a></p>
+      ) : <p>Pour prendre rendez-vous ici, autorisez le service externe Calendly.</p>}
     </div>
+    {stats && (
+      <div id="cookie-options" class="space-y-2" hidden>
+        <label class="block"><input type="checkbox" id="allow-calendar" /> Rendez-vous avec Calendly</label>
+        <label class="block"><input type="checkbox" id="allow-stats" /> Statistiques du site</label>
+        <button type="button" class="cookie-btn w-full" id="save-options">Enregistrer mes choix</button>
+      </div>
+    )}
     <div class="cookie-banner__actions">
       <button type="button" class="cookie-btn" data-cookie-choice="refused">Refuser</button>
-      <button type="button" class="cookie-btn" data-cookie-choice="external">Calendly seul</button>
+      {stats
+        ? <button type="button" class="cookie-btn" id="custom-options" aria-controls="cookie-options" aria-expanded="false">Choisir</button>
+        : <button type="button" class="cookie-btn" data-cookie-choice="external">Calendly seul</button>}
       <button type="button" class="cookie-btn" data-cookie-choice="accepted">Tout accepter</button>
     </div>
   </div>
@@ -14,8 +28,13 @@
 
 <script is:inline>
   (() => {
-    const key = "ac_cookie_choice";
     const banner = document.getElementById("cookie-banner");
+    const stats = banner.dataset.stats === "on";
+    const key = stats ? "ac_cookie_choice_stats_v1" : "ac_cookie_choice";
+    const options = document.getElementById("cookie-options");
+    const customize = document.getElementById("custom-options");
+    const calendarBox = document.getElementById("allow-calendar");
+    const statsBox = document.getElementById("allow-stats");
     const choices = Array.from(banner.querySelectorAll("[data-cookie-choice]"));
     let opener;
     let choice;
@@ -25,7 +44,7 @@
       } catch {
         // Si le stockage est bloqué, le choix reste valable pour cette page.
       }
-      banner.hidden = choices.some(btn => btn.dataset.cookieChoice === choice);
+      banner.hidden = ["refused", "external", "accepted", ...(stats ? ["stats"] : [])].includes(choice);
     }
 
     syncChoice();
@@ -52,6 +71,7 @@
         // Aucun stockage persistant disponible.
       }
       banner.hidden = true;
+      if (stats) setOptions(false);
       opener?.focus();
       opener = null;
       window.dispatchEvent(new CustomEvent("cookie-consent-updated", { detail: { value } }));
@@ -59,9 +79,26 @@
 
     window.siteConsent = {
       allowsCalendly: () => choice === "external" || choice === "accepted",
-      allowCalendly: () => choose("external"),
+      allowsStats: () => stats && (choice === "stats" || choice === "accepted"),
+      allowCalendly: () => choose(window.siteConsent.allowsStats() ? "accepted" : "external"),
     };
 
+    function setOptions(open) {
+      options.hidden = !open;
+      customize.setAttribute("aria-expanded", String(open));
+      if (open) {
+        calendarBox.checked = window.siteConsent.allowsCalendly();
+        statsBox.checked = window.siteConsent.allowsStats();
+        calendarBox.focus({preventScroll:true});
+      }
+    }
+    if (stats) {
+      customize.addEventListener("click", () => setOptions(options.hidden));
+      document.getElementById("save-options").addEventListener("click", () => {
+        choose(calendarBox.checked ? (statsBox.checked ? "accepted" : "external")
+          : (statsBox.checked ? "stats" : "refused"));
+      });
+    }
     choices.forEach(btn => btn.addEventListener("click", () => choose(btn.dataset.cookieChoice)));
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -71,6 +108,7 @@
       manage.addEventListener("click", () => {
         opener = manage;
         banner.hidden = false;
+        if (stats) return setOptions(true);
         const current = choices.find(btn => btn.dataset.cookieChoice === choice);
         (current || choices[0]).focus({ preventScroll: true });
       });

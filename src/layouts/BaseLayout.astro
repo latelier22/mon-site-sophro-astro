@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import VisitStats from "../components/VisitStats.astro";
 import CalendlyScript from "../components/CalendlyScript.astro";
 import CookieBanner from "../components/CookieBanner.astro";
 const { title = " Sophrologue", description = "Sophrologue" } = Astro.props;
@@ -16,5 +17,6 @@ const { title = " Sophrologue", description = "Sophrologue" } = Astro.props;
     <CookieBanner />
     <slot />
     <CalendlyScript />
+    {import.meta.env.PUBLIC_SITE_STATS === "true" && <VisitStats />}
   </body>
 </html>
