@@ -1,28 +1,27 @@
 <script is:inline>
   (() => {
+    const params = new URLSearchParams(location.search);
+    const message = document.getElementById("contact-message");
+    document.getElementById("form_started").value = Math.floor(Date.now() / 1000);
+
+    if (params.get("objet") === "bon-cadeau") {
+      document.getElementById("gift-note").hidden = false;
+      if (!message.value) {
+        message.value = "Bonjour Alexandra, je souhaite commander un bon cadeau pour une séance de sophrologie personnalisée. Pouvez-vous m’indiquer comment procéder ? Merci.";
+      }
+    }
+
+    const error = params.get("error") === "1";
+    if (!error && params.get("success") !== "1") return;
+
     const box = document.getElementById("form-status");
-    if (!box) return;
-
-    const params = new URLSearchParams(window.location.search);
-    const success = params.get("success");
-    const error = params.get("error");
-
-    if (success === "1") {
-      box.hidden = false;
-      box.innerHTML = `
-        <div class="rounded-[1.5rem] border border-green-200 bg-green-50 px-5 py-4 text-green-800">
-          Votre message a bien été envoyé.
-        </div>
-      `;
-    }
-
-    if (error === "1") {
-      box.hidden = false;
-      box.innerHTML = `
-        <div class="rounded-[1.5rem] border border-red-200 bg-red-50 px-5 py-4 text-red-800">
-          Une erreur est survenue. Merci de réessayer.
-        </div>
-      `;
-    }
+    box.hidden = false;
+    box.textContent = error
+      ? "Votre message n’a pas pu être envoyé. Réessayez ou contactez-moi au 07 81 52 85 17."
+      : "Votre message a bien été envoyé.";
+    box.classList.add("rounded-2xl", "p-4", ...(error
+      ? ["bg-red-50", "text-red-900"]
+      : ["bg-green-50", "text-green-900"]));
+    box.focus({ preventScroll: true });
   })();
 </script>

@@ -1,4 +1,7 @@
 ---
+import plumesEtVase from "../../public/images/sophro/plumes-et-vase.webp";
+import aquarevLoudeac from "../../public/images/sophro/aquarev-loudeac.webp";
+import portraitCarnet from "../../public/images/sophro/alexandra-assise-carnet.webp";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -37,7 +40,8 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
         </div>
 
         <VerticalImageCard
-          src="/images/sophro/alexandra-assise-carnet.webp"
+          loading="eager"
+          src={portraitCarnet}
           alt="Alexandra Coirier en posture d’accueil"
           ratio="4 / 5"
           objectPosition="center 25%"
@@ -86,7 +90,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
         <!-- LE CABINET -->
         <section class="mt-8 grid lg:grid-cols-[0.9fr_1.1fr] gap-6 md:gap-8 items-stretch">
           <VerticalImageCard
-            src="/images/sophro/aquarev-loudeac.webp"
+            src={aquarevLoudeac}
             alt="Aquarev à Loudéac en Centre-Bretagne"
             ratio="4 / 5"
             objectPosition="center"
@@ -173,7 +177,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
           </div>
 
           <VerticalImageCard
-            src="/images/sophro/plumes-et-vase.webp"
+            src={plumesEtVase}
             alt="Plumes et vase dans une ambiance douce et apaisante"
             ratio="4 / 5"
             objectPosition="center"

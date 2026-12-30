@@ -1,65 +1,67 @@
 <script is:inline>
   (() => {
-    const CALENDLY_SRC = "https://assets.calendly.com/assets/external/widget.js";
+    let widgetLoading;
 
-    const loadCalendly = () => {
-      return new Promise((resolve, reject) => {
-        if (window.Calendly) {
-          resolve(window.Calendly);
-          return;
-        }
+    function loadCalendly() {
+      if (window.Calendly) return Promise.resolve();
+      if (widgetLoading) return widgetLoading;
 
-        let script = document.querySelector('script[data-calendly-global="true"]');
+      const styles = document.createElement("link");
+      styles.rel = "stylesheet";
+      styles.href = "https://assets.calendly.com/assets/external/widget.css";
+      const script = document.createElement("script");
+      script.src = "https://assets.calendly.com/assets/external/widget.js";
+      script.async = true;
 
-        if (!script) {
-          script = document.createElement("script");
-          script.src = CALENDLY_SRC;
-          script.async = true;
-          script.dataset.calendlyGlobal = "true";
-          script.onload = () => resolve(window.Calendly);
-          script.onerror = reject;
-          document.head.appendChild(script);
-        } else {
-          script.addEventListener("load", () => resolve(window.Calendly), { once: true });
-          script.addEventListener("error", reject, { once: true });
-        }
-      });
+      widgetLoading = Promise.all([styles, script].map((asset) =>
+        new Promise((resolve, reject) => {
+          asset.onload = resolve;
+          asset.onerror = reject;
+          document.head.appendChild(asset);
+        })
+      ));
+      return widgetLoading;
+    }
+
+    const openConsentModal = () => {
+      const ok = window.confirm(
+        "Autorisez-vous Calendly à s’ouvrir pour prendre rendez-vous ?"
+      );
+
+      if (!ok) return false;
+
+      window.siteConsent.allowCalendly();
+      return true;
     };
 
-    const openCalendlyPopup = async (url) => {
+    const openCalendly = async (url) => {
       try {
         await loadCalendly();
-
         if (window.Calendly) {
           window.Calendly.initPopupWidget({ url });
-          return;
+        } else {
+          window.location.href = url;
         }
-
-        window.location.href = url;
-      } catch (err) {
-        console.error("Calendly error:", err);
+      } catch (e) {
+        console.error("Calendly error:", e);
         window.location.href = url;
       }
     };
 
-    const bindCalendlyButtons = () => {
-      document.querySelectorAll("[data-calendly-url]").forEach((el) => {
-        if (el.dataset.calendlyBound === "true") return;
-        el.dataset.calendlyBound = "true";
+    let opening = false;
+    document.querySelectorAll("[data-calendly-trigger]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const url = button.dataset.calendlyUrl;
+        if (!url || opening) return;
+        if (!window.siteConsent.allowsCalendly() && !openConsentModal()) return;
 
-        el.addEventListener("click", (e) => {
-          e.preventDefault();
-          const url = el.getAttribute("data-calendly-url");
-          if (!url) return;
-          openCalendlyPopup(url);
-        });
+        opening = true;
+        try {
+          await openCalendly(url);
+        } finally {
+          opening = false;
+        }
       });
-    };
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", bindCalendlyButtons);
-    } else {
-      bindCalendlyButtons();
-    }
+    });
   })();
 </script>

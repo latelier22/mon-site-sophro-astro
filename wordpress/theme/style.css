@@ -1,0 +1,12 @@
+/*
+Theme Name: Alexandra Coirier
+Version: 0.1.0
+Description: Présentation Astro d’origine et contenu Elementor.
+*/
+html,body{max-width:100%;overflow-x:clip}
+.elementor-widget:not(:last-child){margin-block-end:0}
+.elementor-widget-container{margin:0}
+.cookie-banner__text,.cookie-banner__actions{min-width:0}
+@media(max-width:767px){.cookie-banner__inner{grid-template-columns:minmax(0,1fr)}.cookie-banner{max-width:calc(100% - 24px)}}
+body.elementor-editor-active .fade-in,body.elementor-editor-active .slide-left,body.elementor-editor-active .slide-right,body.elementor-editor-active .zoom-in{opacity:1!important;transform:none!important;filter:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fade-in,.slide-left,.slide-right,.zoom-in{opacity:1!important;transform:none!important;filter:none!important}}

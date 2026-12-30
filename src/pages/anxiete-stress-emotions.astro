@@ -1,4 +1,7 @@
 ---
+import cerisier from "../../public/images/sophro/cerisier3.webp";
+import respirationConsciente from "../../public/images/sophro/moi-respiration-consciente.webp";
+import cerisiers from "../../public/images/sophro/moi-au-milieu-des-cerisiers-2.webp";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -50,7 +53,8 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
         </div>
 
         <VerticalImageCard
-          src="/images/sophro/moi-au-milieu-des-cerisiers-2.webp"
+          loading="eager"
+          src={cerisiers}
           alt="Respiration consciente pour apaiser l’anxiété et le stress"
           ratio="4 / 5"
           objectPosition="center 35%"
@@ -125,7 +129,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
         <!-- BLOC 3 -->
         <section class="mt-8 grid lg:grid-cols-[0.85fr_1.15fr] gap-8 items-stretch">
           <VerticalImageCard
-            src="/images/sophro/moi-respiration-consciente.webp"
+            src={respirationConsciente}
             alt="Respiration et centration en sophrologie"
             ratio="4 / 5"
             objectPosition="center 40%"
@@ -192,7 +196,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
           </div>
 
           <VerticalImageCard
-            src="/images/sophro/cerisier3.webp"
+            src={cerisier}
             alt="Retrouver calme, énergie et sérénité"
             ratio="4 / 5"
             objectPosition="center 45%"

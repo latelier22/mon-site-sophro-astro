@@ -1,60 +1,72 @@
-<div
-  id="cookie-banner"
-  class="cookie-banner"
-  hidden
->
-  <div class="cookie-banner__inner soft-card">
-    <div class="cookie-banner__text">
-      <p class="cookie-banner__title">Respect de votre vie privée</p>
-      <p>
-        Ce site utilise des services externes, notamment pour la prise de rendez-vous avec Calendly.
-        Vous pouvez accepter, refuser, ou autoriser uniquement ces services externes.
-      </p>
+<aside id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
+  <div class="cookie-banner__inner">
+    <div>
+      <p id="cookie-title">Rendez-vous avec Calendly</p>
+      <p>Autorisez-vous le service externe Calendly à s’ouvrir lorsque vous cliquez sur « Prendre rendez-vous » ?</p>
     </div>
-
     <div class="cookie-banner__actions">
-      <button type="button" class="cookie-btn cookie-btn--ghost" data-cookie-choice="refused">
-        Refuser
-      </button>
-      <button type="button" class="cookie-btn cookie-btn--soft" data-cookie-choice="external">
-        Services externes
-      </button>
-      <button type="button" class="cookie-btn cookie-btn--primary" data-cookie-choice="accepted">
-        Tout accepter
-      </button>
+      <button type="button" class="cookie-btn" data-calendar="no">Refuser</button>
+      <button type="button" class="cookie-btn" data-calendar="yes">Autoriser</button>
     </div>
   </div>
-</div>
+</aside>
 
 <script is:inline>
   (() => {
-    const STORAGE_KEY = "ac_cookie_choice";
-
     const banner = document.getElementById("cookie-banner");
-    if (!banner) return;
+    const key = "ac_calendly_v1";
+    let allowed = false;
+    let opener;
+    function syncChoice() {
+      try {
+        const saved = localStorage.getItem(key) ?? localStorage.getItem("ac_cookie_choice_stats_v1")
+          ?? localStorage.getItem("ac_cookie_choice");
+        allowed = ["yes", "external", "accepted"].includes(saved);
+      } catch {
+        // Si le stockage est bloqué, le choix reste valable pour cette page.
+      }
+    }
+    syncChoice();
+    window.addEventListener("pageshow", syncChoice);
+    window.addEventListener("storage", syncChoice);
 
-    const current = localStorage.getItem(STORAGE_KEY);
-
-    if (!current) {
-      banner.hidden = false;
-      requestAnimationFrame(() => banner.classList.add("is-visible"));
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => {
+        const space = banner.hidden ? 0 : innerHeight - banner.getBoundingClientRect().top + 8;
+        document.documentElement.style.setProperty("--cookie-space", space + "px");
+      }).observe(banner);
     }
 
-    banner.querySelectorAll("[data-cookie-choice]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const value = btn.getAttribute("data-cookie-choice");
-        localStorage.setItem(STORAGE_KEY, value || "refused");
-        banner.classList.remove("is-visible");
-        setTimeout(() => {
-          banner.hidden = true;
-        }, 250);
+    function close() {
+      banner.hidden = true;
+      opener?.focus();
+      opener = null;
+    }
+    function choose(value) {
+      allowed = value === "yes";
+      try { localStorage.setItem(key, value); } catch {}
+      close();
+    }
+    window.siteConsent = {
+      allowsCalendly: () => allowed,
+      allowCalendly: () => choose("yes"),
+    };
 
-        window.dispatchEvent(
-          new CustomEvent("cookie-consent-updated", {
-            detail: { value },
-          })
-        );
+    for (const button of banner.querySelectorAll("[data-calendar]")) {
+      button.addEventListener("click", () => choose(button.dataset.calendar));
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      const manage = document.getElementById("manage-cookies");
+      if (!manage) return;
+      manage.hidden = false;
+      manage.addEventListener("click", () => {
+        opener = manage;
+        banner.hidden = false;
+        banner.querySelector(allowed ? "[data-calendar=yes]" : "[data-calendar=no]").focus({preventScroll:true});
       });
+    });
+    banner.addEventListener("keydown", event => {
+      if (event.key === "Escape") close();
     });
   })();
 </script>

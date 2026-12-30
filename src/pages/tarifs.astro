@@ -1,4 +1,8 @@
 ---
+import planteDetailDuCabinet from "../../public/images/sophro/plante-detail-du-cabinet.webp";
+import cabinetDeSophrologie from "../../public/images/sophro/cabinet-de-sophrologie.webp";
+import QuarterlyRates from "../components/QuarterlyRates.astro";
+import { envol, envolOfferEndLabel, showDiscoveryOffer } from "../data/envol";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -47,7 +51,8 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
         </div>
 
         <VerticalImageCard
-          src="/images/sophro/cabinet-de-sophrologie.webp"
+          loading="eager"
+          src={cabinetDeSophrologie}
           alt="Cabinet de sophrologie à Loudéac"
           ratio="4 / 5"
           objectPosition="center"
@@ -314,45 +319,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
                 Règlement au trimestre
               </p>
 
-              <div class="mt-5 space-y-3">
-
-                <div class="flex items-center justify-between gap-4 rounded-[1rem] bg-white/70 p-4">
-
-                  <span class="text-[var(--text)]">
-                    Septembre à décembre
-                  </span>
-
-                  <strong class="text-xl text-[var(--brown-deep)]">
-                    115 €
-                  </strong>
-
-                </div>
-
-                <div class="flex items-center justify-between gap-4 rounded-[1rem] bg-white/70 p-4">
-
-                  <span class="text-[var(--text)]">
-                    Janvier à mars
-                  </span>
-
-                  <strong class="text-xl text-[var(--brown-deep)]">
-                    95 €
-                  </strong>
-
-                </div>
-
-                <div class="flex items-center justify-between gap-4 rounded-[1rem] bg-white/70 p-4">
-
-                  <span class="text-[var(--text)]">
-                    Avril à juin
-                  </span>
-
-                  <strong class="text-xl text-[var(--brown-deep)]">
-                    95 €
-                  </strong>
-
-                </div>
-
-              </div>
+              <QuarterlyRates />
 
             </div>
 
@@ -407,14 +374,20 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
               <strong class="font-semibold text-[var(--brown-deep)]">
                 Découverte et transformation
               </strong>
-              — 6 séances personnalisées. Un suivi structuré avec des outils
+              — {envol.sessions} séances personnalisées. Un suivi structuré avec des outils
               additionnels pour avancer progressivement, apaiser l’anxiété et
               retrouver un équilibre plus durable.
             </p>
 
             <ul class="mt-5 space-y-3 text-[var(--text)] leading-relaxed">
-              <li>• Solo : 360 €</li>
-              <li>• Duo parent-enfant : 420 €</li>
+              <li>
+                • Individuel : {showDiscoveryOffer ? (
+                  <>{envol.discoveryPrice} € au lieu de {envol.individualPrice} € jusqu’au <time datetime={envol.offerEndDate}>{envolOfferEndLabel}</time> inclus</>
+                ) : (
+                  <>{envol.individualPrice} €</>
+                )}
+              </li>
+              <li>• Duo parent-enfant : {envol.duoPrice} €</li>
               <li>• Paiement possible en 1 ou 2 fois</li>
             </ul>
 
@@ -582,7 +555,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
       </section>
 
       <ScrollBlurImage
-        src="/images/sophro/plante-detail-du-cabinet.webp"
+        src={planteDetailDuCabinet}
         alt=""
       />
 
