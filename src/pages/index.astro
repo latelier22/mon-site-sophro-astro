@@ -1,5 +1,5 @@
 ---
-import Photo from "../components/Photo.astro";
+import SquareFadeLogo from "../components/SquareFadeLogo.astro";
 import accompagnement from "../../public/images/sophro/moi-et-elle.jpg";
 import promenade from "../../public/images/sophro/moi-marchant-sous-les-cerisiers.webp";
 import respiration from "../../public/images/sophro/moi-respi-filtre.webp";
@@ -60,11 +60,13 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
               </div>
             </div>
 
-            <Photo
-              loading="eager"
+            <SquareFadeLogo
               src={illustration}
-              alt=""
-              class="aspect-square w-full rounded-[2rem] object-cover"
+              logo={illustration}
+              alt="Alexandra Coirier, sophrologue"
+              ratio="1 / 1"
+              animation="fade-in"
+              duration="8s"
             />
           </div>
         </div>
