@@ -144,7 +144,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
         <section id="offre-decouverte-envol" aria-labelledby="offre-envol-titre" class="mt-8 grid lg:grid-cols-[1.15fr_0.85fr] gap-8 items-stretch">
           <div class="soft-card rounded-[2rem] p-5 sm:p-8 flex flex-col justify-center">
             <h2 id="offre-envol-titre" class="text-2xl font-semibold text-[var(--brown-deep)]">
-              {showDiscoveryOffer ? "🌿 OFFRE DÉCOUVERTE – PARCOURS ENVOL" : "Parcours ENVOL"}
+              {showDiscoveryOffer ? " OFFRE DÉCOUVERTE – PARCOURS ENVOL" : "Parcours ENVOL"}
             </h2>
 
             <div class="mt-5 space-y-4 leading-relaxed text-[var(--text)]">
@@ -197,7 +197,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
 
           <div class="mt-10 grid md:grid-cols-2 xl:grid-cols-3 gap-6">
             <div class="rounded-[1.75rem] bg-white/75 p-7 zoom-in min-h-[180px] flex flex-col justify-start">
-              <div class="text-4xl">🧭</div>
+              <div class="text-4xl"></div>
               <h3 class="mt-4 text-xl font-semibold text-[var(--brown-deep)]">
                 Suivi personnalisé
               </h3>
@@ -208,7 +208,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
             </div>
 
             <div class="rounded-[1.75rem] bg-white/75 p-7 zoom-in min-h-[180px] flex flex-col justify-start">
-              <div class="text-4xl">🎧</div>
+              <div class="text-4xl"></div>
               <h3 class="mt-4 text-xl font-semibold text-[var(--brown-deep)]">
                 Audios personnalisés
               </h3>
@@ -220,7 +220,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
             </div>
 
             <div class="rounded-[1.75rem] bg-white/75 p-7 zoom-in min-h-[180px] flex flex-col justify-start">
-              <div class="text-4xl">🌿</div>
+              <div class="text-4xl"></div>
               <h3 class="mt-4 text-xl font-semibold text-[var(--brown-deep)]">
                 Exercices
               </h3>
@@ -232,7 +232,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
             </div>
 
             <div class="rounded-[1.75rem] bg-white/75 p-7 zoom-in min-h-[180px] flex flex-col justify-start">
-              <div class="text-4xl">💬</div>
+              <div class="text-4xl"></div>
               <h3 class="mt-4 text-xl font-semibold text-[var(--brown-deep)]">
                 Accompagnement
               </h3>
@@ -243,7 +243,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
             </div>
 
             <div class="rounded-[1.75rem] bg-white/75 p-7 zoom-in min-h-[180px] flex flex-col justify-start md:col-span-2 xl:col-span-2">
-              <div class="text-4xl">✨</div>
+              <div class="text-4xl"></div>
               <h3 class="mt-4 text-xl font-semibold text-[var(--brown-deep)]">
                 Intégration
               </h3>
@@ -266,35 +266,30 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
 
               <ul class="parcours-check-list">
                 <li class="parcours-check-item">
-                  <span class="parcours-check-box">✓</span>
                   <span class="parcours-check-text">
                     Vous traversez une période de <strong>fatigue</strong>, de <strong>surcharge mentale</strong> ou d’<strong>anxiété</strong>.
                   </span>
                 </li>
 
                 <li class="parcours-check-item">
-                  <span class="parcours-check-box">✓</span>
                   <span class="parcours-check-text">
                     Vous ressentez le besoin de ralentir et de prendre soin de vous.
                   </span>
                 </li>
 
                 <li class="parcours-check-item">
-                  <span class="parcours-check-box">✓</span>
                   <span class="parcours-check-text">
                     Vous souhaitez retrouver plus de <strong>clarté</strong>, de <strong>stabilité</strong> et d’élan dans votre vie.
                   </span>
                 </li>
 
                 <li class="parcours-check-item">
-                  <span class="parcours-check-box">✓</span>
                   <span class="parcours-check-text">
                     Vous avez envie d’apprendre des <strong>outils concrets</strong> pour gérer vos émotions et relâcher les tensions.
                   </span>
                 </li>
 
                 <li class="parcours-check-item">
-                  <span class="parcours-check-box">✓</span>
                   <span class="parcours-check-text">
                     Vous souhaitez un accompagnement structuré, progressif et bienveillant, qui s’adapte à votre rythme.
                   </span>
@@ -393,21 +388,6 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
             gap: 1.1rem;
           }
 
-          .parcours-check-box {
-            margin-top: 0.15rem;
-            width: 2rem;
-            height: 2rem;
-            flex: 0 0 2rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 0.75rem;
-            background: var(--brown-deep);
-            color: white;
-            border: 1px solid rgba(111, 136, 146, 0.25);
-            box-shadow: 0 8px 20px rgba(79, 64, 58, 0.06);
-          }
-
           .parcours-check-text {
             font-size: clamp(1.08rem, 1.6vw, 1.28rem);
             line-height: 1.7;
@@ -439,12 +419,7 @@ import VerticalImageCard from "../components/VerticalImageCard.astro";
               gap: 0.85rem;
             }
 
-            .parcours-check-box {
-              width: 1.75rem;
-              height: 1.75rem;
-              flex-basis: 1.75rem;
-              border-radius: 0.65rem;
-            }
+
 
             .parcours-check-buttons {
               display: grid;
